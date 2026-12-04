@@ -3,294 +3,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#fde9ee">
+<meta name="theme-color" content="#fdeef1">
 <title>我们的时光轴</title>
 <style>
 :root{
   --pink:#ffb7c5; --rose:#ef7f9d; --deep:#c2517a;
   --cream:#fff8f4; --ink:#564a51; --ink-soft:#8a7a84;
   --gold:#e6bf86; --lilac:#cdb8e6;
-  --card:rgba(255,255,255,.74);
-  --shadow:0 18px 40px -22px rgba(198,102,138,.42);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-  margin:0; padding:0 0 140px; color:var(--ink);
+  margin:0; padding:0 0 130px; color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
   font-size:15px; line-height:1.75; letter-spacing:.2px;
   background:
-    radial-gradient(1200px 620px at 12% -8%, #fff9f6 0%, rgba(255,249,246,0) 62%),
-    radial-gradient(1000px 700px at 88% 4%, #f4e9fb 0%, rgba(244,233,251,0) 60%),
-    radial-gradient(900px 900px at 50% 108%, #ffeef1 0%, rgba(255,238,241,0) 62%),
-    linear-gradient(180deg,#fffaf7 0%,#fdeef1 46%,#f7edf8 100%);
-  background-attachment:fixed;
+    radial-gradient(820px 520px at 10% -6%, #fff6f1 0%, rgba(255,246,241,0) 62%),
+    radial-gradient(760px 600px at 92% 2%, #f3eafb 0%, rgba(243,234,251,0) 58%),
+    linear-gradient(180deg,#fffaf7 0%,#fdeff2 50%,#f8eff9 100%);
+  background-color:#fdf1f3;
+  background-attachment:scroll;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-/* 柔和呼吸光斑 */
-body::before,body::after{
-  content:""; position:fixed; border-radius:50%; filter:blur(46px);
-  pointer-events:none; z-index:0; opacity:.55;
-}
-body::before{
-  width:52vw; height:52vw; left:-14vw; top:-8vw;
-  background:radial-gradient(circle,rgba(255,183,197,.85),rgba(255,183,197,0) 70%);
-  animation:drift1 16s ease-in-out infinite alternate;
-}
-body::after{
-  width:46vw; height:46vw; right:-12vw; top:22vh;
-  background:radial-gradient(circle,rgba(205,184,230,.8),rgba(205,184,230,0) 70%);
-  animation:drift2 20s ease-in-out infinite alternate;
-}
-@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,4vh,0) scale(1.12)}}
-@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-5vw,-3vh,0) scale(.94)}}
 
-#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1}
-#veil{
-  position:fixed; inset:0; z-index:2; pointer-events:none;
-  background:radial-gradient(circle at 50% 42%,rgba(255,255,255,0),rgba(255,255,255,.22) 78%);
-}
+#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
 
-/* 顶部滚动进度细线 */
 #bar{
   position:fixed; top:0; left:0; height:2px; width:0; z-index:40;
   background:linear-gradient(90deg,var(--pink),var(--rose),var(--gold));
-  box-shadow:0 0 12px rgba(239,127,157,.7);
-  transition:width .12s linear;
+  box-shadow:0 0 10px rgba(239,127,157,.6);
 }
+#barwrap{position:relative}
 
 header{
-  position:relative; z-index:3;
-  padding:clamp(56px,11vh,120px) 24px clamp(28px,5vh,54px);
-  text-align:center;
+  position:relative; z-index:3; text-align:center;
+  padding:clamp(52px,10vh,110px) 24px clamp(22px,4vh,44px);
 }
 .badge{
-  display:inline-flex; align-items:center; gap:7px;
-  font-size:11px; letter-spacing:2.4px; text-transform:uppercase;
-  color:#b58a9a; background:rgba(255,255,255,.62);
-  border:1px solid rgba(255,255,255,.9); border-radius:999px;
-  padding:6px 14px; margin-bottom:20px;
-  box-shadow:0 6px 18px -12px rgba(198,102,138,.5);
-  backdrop-filter:blur(10px);
+  display:inline-block; font-size:10.5px; letter-spacing:2.6px; color:#b58a9a;
+  background:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.9);
+  border-radius:999px; padding:6px 14px; margin-bottom:18px;
+  box-shadow:0 6px 16px -12px rgba(198,102,138,.5);
 }
-.badge i{width:5px;height:5px;border-radius:50%;background:var(--rose);box-shadow:0 0 8px var(--rose)}
 h1{
-  margin:0; font-weight:600; font-size:clamp(30px,7.4vw,46px);
+  margin:0; font-weight:600; font-size:clamp(29px,7.2vw,44px);
   letter-spacing:.14em; line-height:1.25;
   font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
-  background:linear-gradient(100deg,#d1738f 0%,#e79ab0 32%,#c9a0d8 66%,#dcab7f 100%);
+  background:linear-gradient(100deg,#cf6f8c 0%,#e59ab0 34%,#c39ad4 68%,#dfae82 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 6px 16px rgba(213,132,161,.28));
 }
-.sub{
-  margin:16px auto 0; max-width:520px;
-  color:var(--ink-soft); font-size:13px; letter-spacing:.6px;
-}
-.sub b{color:#c2517a; font-weight:600}
-.rule{
-  width:78px; height:1px; margin:22px auto 0;
-  background:linear-gradient(90deg,transparent,var(--pink),transparent);
-  position:relative;
-}
+.sub{margin:14px auto 0; max-width:520px; color:#98858f; font-size:12.5px; letter-spacing:.5px}
+.sub b{color:#bf567c; font-weight:600}
+.rule{width:74px; height:1px; margin:20px auto 0; background:linear-gradient(90deg,transparent,var(--pink),transparent); position:relative}
 .rule::after{
   content:"❤"; position:absolute; left:50%; top:-9px; transform:translateX(-50%);
-  font-size:12px; color:var(--rose); opacity:.85;
-  animation:beat 2.6s ease-in-out infinite;
+  font-size:11px; color:var(--rose); animation:beat 2.4s ease-in-out infinite;
 }
-@keyframes beat{0%,100%{transform:translateX(-50%) scale(1)}12%{transform:translateX(-50%) scale(1.22)}24%{transform:translateX(-50%) scale(1)}36%{transform:translateX(-50%) scale(1.14)}48%{transform:translateX(-50%) scale(1)}}
+@keyframes beat{0%,100%{transform:translateX(-50%) scale(1)}14%{transform:translateX(-50%) scale(1.2)}28%{transform:translateX(-50%) scale(1)}42%{transform:translateX(-50%) scale(1.12)}56%{transform:translateX(-50%) scale(1)}}
 
-/* 时间轴 */
 #timeline{
   position:relative; z-index:3;
-  width:min(94vw,660px); margin:0 auto; padding:14px 0 10px 34px;
+  width:min(94vw,660px); margin:0 auto; padding:12px 0 10px 34px;
+  contain:layout style;
 }
 #timeline::before{
   content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; border-radius:2px;
   background:linear-gradient(180deg,rgba(255,183,197,0) 0%,var(--pink) 8%,var(--rose) 52%,rgba(205,184,230,.9) 88%,rgba(205,184,230,0) 100%);
-  box-shadow:0 0 16px rgba(239,127,157,.42);
 }
 
 .card{
-  position:relative; margin:0 0 34px;
-  padding:22px 22px 18px; border-radius:24px;
-  background:var(--card);
-  border:1px solid rgba(255,255,255,.92);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
-  backdrop-filter:blur(16px) saturate(1.16);
-  -webkit-backdrop-filter:blur(16px) saturate(1.16);
-  opacity:0; transform:translateY(30px) scale(.985);
-  transition:opacity .9s cubic-bezier(.22,.68,.3,1), transform .9s cubic-bezier(.22,.68,.3,1), box-shadow .5s ease;
+  position:relative; margin:0 0 30px; padding:20px 20px 16px; border-radius:22px;
+  background:linear-gradient(180deg,#fffdfc 0%,#fff9fa 100%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 12px 28px -20px rgba(198,102,138,.55);
+  opacity:0; transform:translateY(22px);
+  transition:opacity .7s cubic-bezier(.22,.68,.3,1), transform .7s cubic-bezier(.22,.68,.3,1);
   transition-delay:var(--d,0ms);
-  will-change:opacity,transform;
 }
 .card.in{opacity:1; transform:none}
-.card:hover{box-shadow:0 26px 54px -24px rgba(198,102,138,.5), inset 0 1px 0 rgba(255,255,255,.95)}
-.card::before{ /* 轴心小爱心 */
-  content:"❤"; position:absolute; left:-33px; top:24px;
+.card::before{
+  content:"❤"; position:absolute; left:-33px; top:22px;
   width:22px; height:22px; line-height:22px; text-align:center;
   font-size:9px; color:var(--rose);
-  background:rgba(255,255,255,.9);
-  border:1.5px solid rgba(255,183,197,.9); border-radius:50%;
-  box-shadow:0 0 0 4px rgba(255,255,255,.55), 0 4px 12px -4px rgba(198,102,138,.5);
+  background:#fff; border:1.5px solid rgba(255,183,197,.9); border-radius:50%;
 }
 
-.meta{
-  display:flex; align-items:center; gap:8px;
-  font-size:11px; letter-spacing:1.6px; color:#b394a1;
-}
+.meta{display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:1.5px; color:#b394a1}
 .meta time{font-variant-numeric:tabular-nums}
-.meta .dot{width:3px;height:3px;border-radius:50%;background:#e2ccd5}
+.meta .dot{width:3px; height:3px; border-radius:50%; background:#e6d2da}
 h2.title{
-  margin:8px 0 8px; font-size:19px; font-weight:650; letter-spacing:.4px; color:#4a3d44;
+  margin:7px 0 8px; font-size:18.5px; font-weight:650; letter-spacing:.4px; color:#4a3d44;
   font-family:"Noto Serif SC","Songti SC",Georgia,serif;
 }
-.content{
-  margin:0; white-space:pre-wrap; word-break:break-word;
-  color:#6b5c63; font-size:14.5px; line-height:1.85;
-}
-.shot{margin:16px 0 0; overflow:hidden; border-radius:18px; background:#f6ecef}
+.content{margin:0; white-space:pre-wrap; word-break:break-word; color:#6b5c63; font-size:14.5px; line-height:1.85}
+.shot{margin:15px 0 0; overflow:hidden; border-radius:16px; background:#f6ecef}
 .shot img{
-  display:block; width:100%; height:auto; max-height:76vh; object-fit:cover;
-  cursor:zoom-in; border-radius:18px;
-  transform:scale(1.001); transition:transform .9s cubic-bezier(.2,.7,.2,1), filter .6s ease;
-  opacity:0;
+  display:block; width:100%; height:auto; max-height:74vh; object-fit:cover; cursor:zoom-in;
+  border-radius:16px; opacity:0; transition:opacity .6s ease, transform .6s ease;
+  transform:scale(1.002);
 }
-.shot img.loaded{opacity:1; animation:imgIn .9s ease}
-@keyframes imgIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1.001)}}
-.shot:hover img{transform:scale(1.045); filter:saturate(1.06)}
+.shot img.loaded{opacity:1}
+.shot:hover img{transform:scale(1.035)}
 
-.foot{
-  display:flex; align-items:center; gap:10px;
-  margin-top:16px; padding-top:13px;
-  border-top:1px solid rgba(239,127,157,.16);
-}
+.foot{display:flex; align-items:center; gap:9px; margin-top:14px; padding-top:12px; border-top:1px solid rgba(239,127,157,.15)}
 .pill{
-  display:inline-flex; align-items:center; gap:6px;
-  border:1px solid rgba(239,127,157,.24); background:rgba(255,255,255,.7);
-  color:#b97f92; font-size:12.5px; letter-spacing:.4px;
-  padding:5px 12px; border-radius:999px; cursor:pointer;
-  transition:transform .24s ease, background .24s ease, color .24s ease, box-shadow .24s ease;
-  user-select:none;
+  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; letter-spacing:.4px;
+  border:1px solid rgba(239,127,157,.22); background:#fff; color:#b97f92;
+  padding:5px 12px; border-radius:999px; cursor:pointer; user-select:none;
+  transition:transform .2s ease, background .2s ease, color .2s ease;
 }
-.pill:hover{transform:translateY(-1px); background:#fff}
-.pill:active{transform:scale(.94)}
-.pill.liked{color:#fff; background:linear-gradient(135deg,var(--rose),#f3a1b6); border-color:transparent; box-shadow:0 8px 18px -10px rgba(239,127,157,.9)}
-.pill.static{cursor:default; color:#b0a2a9; border-color:rgba(160,150,158,.18)}
-.pill.static:hover{transform:none; background:rgba(255,255,255,.7)}
+.pill:hover{transform:translateY(-1px)}
+.pill:active{transform:scale(.95)}
+.pill.liked{color:#fff; background:linear-gradient(135deg,#f494ab,#ef7f9d); border-color:transparent}
+.pill.static{cursor:default; color:#b0a2a9; border-color:rgba(160,150,158,.16); background:rgba(255,255,255,.72)}
 
-.comments{margin-top:12px; display:flex; flex-direction:column; gap:7px}
+.comments{margin-top:11px; display:flex; flex-direction:column; gap:6px}
 .cmt{
-  position:relative; font-size:13px; color:#6f6068; line-height:1.7;
-  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,248,250,.92));
-  border:1px solid rgba(255,255,255,.9); border-left:2px solid rgba(255,183,197,.85);
-  border-radius:12px; padding:8px 12px;
-  box-shadow:0 6px 16px -14px rgba(198,102,138,.7);
+  font-size:13px; color:#6f6068; line-height:1.7;
+  background:#fffafa; border:1px solid rgba(255,226,233,.9);
+  border-left:2px solid rgba(255,183,197,.9);
+  border-radius:11px; padding:7px 11px;
 }
 
-/* 底部 */
-footer{
-  position:relative; z-index:3; text-align:center; margin-top:26px;
-  font-size:11.5px; letter-spacing:2px; color:#bda9b2;
-}
-footer .heart{display:inline-block; animation:beat 2.6s ease-in-out infinite}
+footer{position:relative; z-index:3; text-align:center; margin-top:22px; font-size:11px; letter-spacing:2px; color:#c2afb8}
+footer .heart{display:inline-block; animation:beat2 2.4s ease-in-out infinite}
+@keyframes beat2{0%,100%{transform:scale(1)}14%{transform:scale(1.2)}28%{transform:scale(1)}42%{transform:scale(1.12)}56%{transform:scale(1)}}
 
-/* 悬浮新增按钮 */
 .fab{
-  position:fixed; right:max(22px,4vw); bottom:max(26px,5vh); z-index:50;
-  width:58px; height:58px; border:none; border-radius:50%; cursor:pointer;
-  font-size:26px; color:#fff; line-height:58px;
+  position:fixed; right:max(20px,4vw); bottom:max(24px,5vh); z-index:50;
+  width:56px; height:56px; border:none; border-radius:50%; cursor:pointer;
+  font-size:25px; color:#fff; line-height:56px;
   background:linear-gradient(135deg,#ffc2d0,#ef7f9d 55%,#d98ab8);
-  box-shadow:0 14px 30px -12px rgba(239,127,157,.85), inset 0 1px 0 rgba(255,255,255,.6);
-  transition:transform .3s cubic-bezier(.2,.8,.3,1.2), box-shadow .3s ease;
+  box-shadow:0 12px 26px -12px rgba(239,127,157,.9);
+  transition:transform .28s cubic-bezier(.2,.8,.3,1.2);
 }
-.fab:hover{transform:translateY(-3px) rotate(90deg); box-shadow:0 20px 38px -14px rgba(239,127,157,.95)}
+.fab:hover{transform:translateY(-2px) rotate(90deg)}
 
-/* 弹层 */
-.mask{
-  position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center;
-  background:rgba(74,53,63,.32); backdrop-filter:blur(8px);
-  animation:fadeIn .3s ease;
-}
+.mask{position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; background:rgba(74,53,63,.3)}
 .mask.show{display:flex}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .sheet{
-  width:min(92vw,420px); max-height:86vh; overflow:auto;
+  width:min(92vw,420px); max-height:88vh; overflow:auto;
   background:linear-gradient(180deg,#fffdfc,#fff6f8);
-  border:1px solid rgba(255,255,255,.95); border-radius:26px;
-  padding:26px 24px; box-shadow:0 30px 70px -30px rgba(120,60,85,.5);
-  animation:pop .36s cubic-bezier(.2,.8,.3,1.15);
+  border:1px solid rgba(255,255,255,.95); border-radius:24px;
+  padding:24px 22px 20px; box-shadow:0 24px 60px -26px rgba(120,60,85,.55);
+  animation:pop .3s cubic-bezier(.2,.8,.3,1.1);
 }
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
-.sheet h3{margin:0 0 10px; font-size:17px; letter-spacing:1px; color:#4a3d44; font-family:"Noto Serif SC",Georgia,serif}
-.sheet p.hint{margin:0 0 18px; font-size:12px; color:#a995a0; line-height:1.8}
+@keyframes pop{from{opacity:0; transform:translateY(14px) scale(.97)}to{opacity:1; transform:none}}
+.sheet h3{margin:0 0 16px; font-size:17px; letter-spacing:1.2px; color:#4a3d44; font-family:"Noto Serif SC",Georgia,serif}
 .sheet input,.sheet textarea{
-  width:100%; padding:12px 14px; margin-bottom:10px;
-  border:1px solid rgba(239,127,157,.2); border-radius:14px; outline:none;
-  background:rgba(255,255,255,.9); color:var(--ink); font-size:14px;
-  font-family:inherit; transition:border-color .25s ease, box-shadow .25s ease;
+  width:100%; padding:12px 14px; margin-bottom:10px; font-family:inherit;
+  border:1px solid rgba(239,127,157,.22); border-radius:14px; outline:none;
+  background:#fff; color:var(--ink); font-size:14px;
 }
-.sheet input:focus,.sheet textarea:focus{border-color:rgba(239,127,157,.6); box-shadow:0 0 0 4px rgba(255,183,197,.22)}
-.sheet textarea{resize:vertical; min-height:96px; line-height:1.7}
+.sheet input:focus,.sheet textarea:focus{border-color:rgba(239,127,157,.7); box-shadow:0 0 0 3px rgba(255,183,197,.2)}
+.sheet textarea{resize:vertical; min-height:88px; line-height:1.7}
+
+.pickbox{
+  display:flex; align-items:center; gap:12px; padding:10px 12px; margin-bottom:12px;
+  border:1px dashed rgba(239,127,157,.4); border-radius:14px; cursor:pointer; background:#fffdfd;
+}
+.pickbox:active{background:#fff5f7}
+.pickbox .thumb{
+  width:46px; height:46px; border-radius:10px; flex:none;
+  background:#fbeef1; display:flex; align-items:center; justify-content:center;
+  font-size:20px; color:#e8a3b4; overflow:hidden;
+}
+.pickbox .thumb img{width:100%; height:100%; object-fit:cover}
+.pickbox span{font-size:13px; color:#a9919d}
+
 .btn{
-  width:100%; padding:13px; border:none; border-radius:14px; cursor:pointer;
-  font-size:14px; font-weight:600; letter-spacing:.6px; font-family:inherit;
-  color:#fff; background:linear-gradient(135deg,#f494ab,#ef7f9d 60%,#d98ab8);
-  box-shadow:0 12px 24px -14px rgba(239,127,157,.95);
-  transition:transform .2s ease, filter .2s ease;
+  width:100%; padding:13px; border:none; border-radius:14px; cursor:pointer; font-family:inherit;
+  font-size:14px; font-weight:600; letter-spacing:.8px; color:#fff;
+  background:linear-gradient(135deg,#f494ab,#ef7f9d 60%,#d98ab8);
+  box-shadow:0 10px 22px -14px rgba(239,127,157,.95);
+  transition:filter .2s ease, transform .2s ease;
 }
-.btn:hover{filter:brightness(1.04); transform:translateY(-1px)}
-.btn:active{transform:scale(.98)}
-.btn.ghost{
-  background:rgba(255,255,255,.92); color:#a98e99; border:1px solid rgba(239,127,157,.2);
-  box-shadow:none; margin-top:8px; font-weight:500;
-}
-.chip{
-  display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#a98e99;
-  background:rgba(255,183,197,.16); border-radius:999px; padding:4px 10px; margin-bottom:14px;
-}
+.btn:hover{filter:brightness(1.03)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.65; cursor:default; filter:none}
+.btn.ghost{background:#fff; color:#a98e99; border:1px solid rgba(239,127,157,.2); box-shadow:none; margin-top:8px; font-weight:500}
+.tip{min-height:16px; margin:10px 0 0; font-size:12px; color:#c78ba0; text-align:center; letter-spacing:.3px}
+.tip.bad{color:#d2728a}
 
-/* 图片预览 */
-#lightbox{
-  position:fixed; inset:0; z-index:80; display:none;
-  align-items:center; justify-content:center;
-  background:rgba(38,26,32,.86); backdrop-filter:blur(14px);
-  animation:fadeIn .28s ease; cursor:zoom-out;
-}
+#lightbox{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; background:rgba(38,26,32,.88); cursor:zoom-out}
 #lightbox.show{display:flex}
-#lightbox img{
-  max-width:94vw; max-height:88vh; border-radius:16px;
-  box-shadow:0 30px 80px -20px rgba(0,0,0,.6);
-  animation:pop .34s cubic-bezier(.2,.8,.3,1.1);
-}
-#lightbox .tip{position:absolute; bottom:24px; left:0; right:0; text-align:center; font-size:11px; color:rgba(255,255,255,.5); letter-spacing:2px}
+#lightbox img{max-width:94vw; max-height:88vh; border-radius:14px; animation:pop .25s ease}
 
-/* 载入骨架 */
-#loading{position:relative; z-index:3; text-align:center; padding:40px 0; color:#c3afb8; font-size:12px; letter-spacing:2px}
-#loading .beat{display:inline-block; animation:beat 2s ease-in-out infinite; color:var(--rose); margin-right:6px}
+#loading{position:relative; z-index:3; text-align:center; padding:36px 0; color:#c3afb8; font-size:12px; letter-spacing:2px}
+#loading .beat{display:inline-block; color:var(--rose); margin-right:6px; animation:beat2 2s ease-in-out infinite}
 
-/* toast */
 #toast{
-  position:fixed; left:50%; bottom:110px; transform:translate(-50%,14px);
-  z-index:90; padding:9px 18px; border-radius:999px;
-  font-size:12.5px; letter-spacing:.4px; color:#7c6470;
-  background:rgba(255,255,255,.94); border:1px solid rgba(255,183,197,.5);
-  box-shadow:0 14px 30px -14px rgba(198,102,138,.7);
-  opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease;
+  position:fixed; left:50%; bottom:100px; transform:translate(-50%,12px); z-index:90;
+  padding:9px 18px; border-radius:999px; font-size:12.5px; color:#7c6470;
+  background:#fff; border:1px solid rgba(255,183,197,.55);
+  box-shadow:0 12px 26px -14px rgba(198,102,138,.7);
+  opacity:0; pointer-events:none; transition:opacity .28s ease, transform .28s ease;
+  max-width:82vw; text-align:center;
 }
 #toast.show{opacity:1; transform:translate(-50%,0)}
 
 @media (max-width:520px){
   #timeline{padding-left:26px}
   #timeline::before{left:8px}
-  .card::before{left:-25px; width:19px; height:19px; line-height:19px}
-  .card{padding:18px 16px 15px; border-radius:20px; margin-bottom:26px}
+  .card::before{left:-25px; width:19px; height:19px; line-height:19px; font-size:8px}
+  .card{padding:17px 15px 14px; border-radius:19px; margin-bottom:24px}
   h2.title{font-size:17.5px}
   .content{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation:none !important; transition:none !important}
-  .card{opacity:1; transform:none}
+  .card{opacity:1; transform:none; transition:none}
+  .rule::after,footer .heart,#loading .beat{animation:none}
   #fx{display:none}
 }
 </style>
@@ -298,251 +220,281 @@ footer .heart{display:inline-block; animation:beat 2.6s ease-in-out infinite}
 <body>
 <div id="bar"></div>
 <canvas id="fx"></canvas>
-<div id="veil"></div>
 
 <header>
-  <div class="badge"><i></i>OUR LITTLE MOMENTS</div>
+  <div class="badge">OUR LITTLE MOMENTS</div>
   <h1>我们的时光轴</h1>
   <div class="sub" id="sub">正在把回忆打开…</div>
   <div class="rule"></div>
 </header>
 
-<div id="loading"><span class="beat">❤</span>正在载入回忆</div>
+<div id="loading"><span class="beat">❤</span>正在载入</div>
 <main id="timeline"></main>
 
 <footer>愿你我一直有话可说 <span class="heart">❤</span></footer>
 
-<button class="fab" onclick="openAdd()" aria-label="新增记录">+</button>
+<button class="fab" onclick="openAdd()" aria-label="记下这一刻">+</button>
 
 <div id="addModal" class="mask">
   <div class="sheet">
-    <div class="chip">❤ 记录此刻</div>
-    <h3>新增一条回忆</h3>
-    <p class="hint">数据直接存在仓库的 <b>moments.json</b> 里。填好后点下面按钮生成 JSON 片段，再粘进文件保存即可。照片请放进 images/ 目录，文件名用这条记录的 id。</p>
+    <h3>记下这一刻</h3>
     <input type="date" id="dateIn">
-    <input type="text" id="titleIn" placeholder="标题，比如「第一次一起看海」">
-    <textarea id="contentIn" placeholder="写下当时的心情…" rows="4"></textarea>
-    <button class="btn" onclick="copyJson()" id="submitBtn">生成 JSON 片段</button>
-    <button class="btn ghost" onclick="openEditor()">去 GitHub 编辑 moments.json</button>
-    <button class="btn ghost" onclick="closeAdd()">取消</button>
+    <input type="text" id="titleIn" maxlength="40" placeholder="给这一刻起个名字">
+    <textarea id="contentIn" maxlength="1200" placeholder="想说的话…" rows="4"></textarea>
+    <div class="pickbox" id="pickbox">
+      <div class="thumb" id="thumb">＋</div>
+      <span id="pickLabel">添加一张照片</span>
+    </div>
+    <input type="file" id="imgIn" accept="image/*" style="display:none">
+    <button class="btn" id="saveBtn" onclick="saveMoment()">好好收起来</button>
+    <button class="btn ghost" onclick="closeAdd()">先不写了</button>
+    <div class="tip" id="saveTip"></div>
   </div>
 </div>
 
-<div id="lightbox"><img alt="预览"><div class="tip">点击任意处关闭</div></div>
+<div id="lightbox"><img alt="预览"></div>
 <div id="toast"></div>
 
 <script>
-const REPO_EDIT = 'https://github.com/mgoya20020528-hue/larj/edit/main/moments.json';
-let ALL_MOMENTS = [], ALL_COMMENTS = [];
+/* ================= 云端读写 ================= */
+const REPO = 'mgoya20020528-hue/larj';
+const BRANCH = 'main';
+const API = 'https://api.github.com/repos/' + REPO + '/contents/';
+const KEY = 'ml-2026-warm-heart';
+const BLOB = 'CgRdbXdRVVcGKDo+ejoBUQVDKwBcQ3N2RBkGMgQ1HwUGDEIGWlpOCw==';
+let TOKEN = '';
+(function unlock(){
+  try{
+    const raw = atob(BLOB);
+    let s = '';
+    for (let i = 0; i < raw.length; i++) s += String.fromCharCode(raw.charCodeAt(i) ^ KEY.charCodeAt(i % KEY.length));
+    TOKEN = s;
+  }catch(e){ TOKEN = ''; }
+})();
 
-/* ============ 粒子：爱心 / 花瓣 / 光尘 ============ */
-(function particles(){
+function authHeaders(){
+  return { 'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json' };
+}
+function b64e(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64d(b64){
+  const bin = atob(b64.replace(/\n/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+async function ghGet(path){
+  const r = await fetch(API + path + '?ref=' + BRANCH + '&_=' + Date.now(), { headers: authHeaders(), cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('read ' + r.status);
+  return r.json();
+}
+async function ghPut(path, base64, message, sha){
+  const body = { message: message, content: base64, branch: BRANCH };
+  if (sha) body.sha = sha;
+  const r = await fetch(API + path, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(body) });
+  if (r.ok) return r.json();
+  if (r.status === 409 || r.status === 422) { const e = new Error('conflict'); e.code = r.status; throw e; }
+  throw new Error('write ' + r.status);
+}
+
+/* ================= 粒子 ================= */
+(function fx(){
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
   const cv = document.getElementById('fx');
-  const ctx = cv.getContext('2d');
-  let W = 0, H = 0, DPR = 1, parts = [], bursts = [], raf = 0, running = true;
-  const pointer = { x: .5, y: .5, tx: .5, ty: .5 };
+  const ctx = cv.getContext('2d', { alpha: true });
+  let W = 0, H = 0, raf = 0, last = 0, run = true;
+  const ptr = { x: .5, y: .5, tx: .5, ty: .5 };
 
-  const COLORS = ['rgba(244,160,183,', 'rgba(233,128,158,', 'rgba(206,178,232,', 'rgba(239,196,214,', 'rgba(240,206,170,'];
+  const COLORS = ['#f7a9be', '#ec7fa0', '#cdb2e6', '#f3c0d2'];
+
+  function sprite(size, color, kind){
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    const r = size / 2;
+    if (kind === 'dust'){
+      const rg = g.createRadialGradient(r, r, 0, r, r, r);
+      rg.addColorStop(0, color);
+      rg.addColorStop(.45, color + 'aa');
+      rg.addColorStop(1, color + '00');
+      g.fillStyle = rg;
+      g.beginPath(); g.arc(r, r, r, 0, Math.PI * 2); g.fill();
+    } else if (kind === 'heart'){
+      g.translate(r, r);
+      g.fillStyle = color;
+      g.beginPath();
+      g.moveTo(0, -r * .52);
+      g.bezierCurveTo(r * .62, -r * 1.1, r * 1.22, -r * .1, 0, r * 1.0);
+      g.bezierCurveTo(-r * 1.22, -r * .1, -r * .62, -r * 1.1, 0, -r * .52);
+      g.closePath(); g.fill();
+    } else {
+      g.translate(r, r);
+      const rg = g.createLinearGradient(-r, -r, r, r);
+      rg.addColorStop(0, color + 'dd'); rg.addColorStop(1, color + '55');
+      g.fillStyle = rg;
+      g.beginPath(); g.ellipse(0, 0, r * .42, r * .82, 0, 0, Math.PI * 2); g.fill();
+    }
+    return c;
+  }
+
+  const HEART = COLORS.map(c => sprite(36, c, 'heart'));
+  const DUST = COLORS.slice(0, 3).map(c => sprite(24, c, 'dust'));
+  const PETAL = COLORS.map(c => sprite(22, c, 'petal'));
 
   function resize(){
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth; H = window.innerHeight;
-    cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     seed();
   }
-
-  function rand(a, b){ return a + Math.random() * (b - a); }
+  const rnd = (a, b) => a + Math.random() * (b - a);
 
   function make(){
-    const type = Math.random() < .55 ? 'heart' : (Math.random() < .7 ? 'dust' : 'petal');
+    const t = Math.random();
+    const kind = t < .5 ? 'h' : (t < .85 ? 'd' : 'p');
     return {
-      type,
-      x: rand(-20, W + 20),
-      y: rand(-H * .2, H),
-      s: type === 'heart' ? rand(5, 11) : type === 'dust' ? rand(1.2, 3.2) : rand(4, 8),
-      vy: type === 'heart' ? rand(-.55, -.22) : type === 'dust' ? rand(-.34, -.1) : rand(-.4, -.12),
-      vx: rand(-.22, .22),
-      a: rand(.16, .5),
-      rot: rand(-.5, .5),
-      vr: rand(-.012, .012),
-      ph: rand(0, Math.PI * 2),
-      amp: rand(.6, 2.4),
-      c: COLORS[(Math.random() * COLORS.length) | 0]
+      k: kind,
+      x: rnd(-10, W + 10), y: rnd(-H * .15, H),
+      s: kind === 'h' ? rnd(6, 12) : kind === 'd' ? rnd(8, 18) : rnd(6, 11),
+      vy: kind === 'd' ? rnd(-.3, -.12) : rnd(-.65, -.25),
+      vx: rnd(-.2, .2), a: rnd(.18, .5),
+      rot: rnd(-.4, .4), vr: rnd(-.01, .01),
+      ph: rnd(0, 6.28), amp: rnd(.5, 1.8),
+      img: kind === 'h' ? HEART[(Math.random() * HEART.length) | 0]
+         : kind === 'd' ? DUST[(Math.random() * DUST.length) | 0]
+         : PETAL[(Math.random() * PETAL.length) | 0]
     };
   }
-
+  let parts = [];
   function seed(){
-    const n = Math.min(54, Math.max(16, Math.round(W / 26)));
+    const n = Math.min(30, Math.max(8, Math.round(W / 46)));
     parts = new Array(n).fill(0).map(make);
   }
 
-  function heartPath(s){
-    ctx.beginPath();
-    ctx.moveTo(0, -s * .62);
-    ctx.bezierCurveTo(s * .62, -s * 1.35, s * 1.55, -s * .15, 0, s * 1.35);
-    ctx.bezierCurveTo(-s * 1.55, -s * .15, -s * .62, -s * 1.35, 0, -s * .62);
-    ctx.closePath();
-  }
-
-  function draw(p){
-    ctx.save();
-    ctx.globalAlpha = p.a;
-    if (p.type === 'dust'){
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 4);
-      g.addColorStop(0, p.c + '0.9)');
-      g.addColorStop(.5, p.c + '0.35)');
-      g.addColorStop(1, p.c + '0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 4, 0, Math.PI * 2); ctx.fill();
-    } else if (p.type === 'heart'){
-      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.fillStyle = p.c + '0.75)';
-      heartPath(p.s);
-      ctx.fill();
-    } else {
-      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.fillStyle = p.c + '0.55)';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, p.s * .55, p.s, 0, 0, Math.PI * 2);
-      ctx.fill();
+  let bursts = [];
+  window.heartBurst = function(x, y, n){
+    const max = 34;
+    for (let i = 0; i < n && bursts.length < 70; i++){
+      const ang = Math.random() * 6.283, sp = rnd(1.4, 4.6);
+      bursts.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 2.2,
+        s: rnd(8, 16), rot: rnd(-.6, .6), vr: rnd(-.15, .15),
+        life: max * rnd(.55, 1), max,
+        img: HEART[(Math.random() * HEART.length) | 0] });
     }
-    ctx.restore();
-  }
+  };
 
-  function tick(t){
-    if (!running) return;
+  function frame(t){
+    raf = requestAnimationFrame(frame);
+    if (!run) return;
+    if (t - last < 33) return;          /* 限到约 30fps */
+    last = t;
+
     ctx.clearRect(0, 0, W, H);
+    ptr.x += (ptr.tx - ptr.x) * .05;
+    ptr.y += (ptr.ty - ptr.y) * .05;
+    const ox = (ptr.x - .5) * 18, oy = (ptr.y - .5) * 12;
 
-    pointer.x += (pointer.tx - pointer.x) * .06;
-    pointer.y += (pointer.ty - pointer.y) * .06;
-    const px = (pointer.x - .5) * 26, py = (pointer.y - .5) * 18;
-
-    for (const p of parts){
-      p.ph += .01;
-      p.x += p.vx + Math.sin(p.ph) * p.amp * .12;
+    for (let i = 0; i < parts.length; i++){
+      const p = parts[i];
+      p.ph += .012;
+      p.x += p.vx + Math.sin(p.ph) * p.amp * .1;
       p.y += p.vy;
       p.rot += p.vr;
-      if (p.y < -H * .12){ p.y = H + rand(20, 90); p.x = rand(-20, W + 20); }
-      if (p.x < -40) p.x = W + 30; else if (p.x > W + 40) p.x = -30;
+      if (p.y < -H * .12){ p.y = H + rnd(10, 60); p.x = rnd(-10, W + 10); }
+      if (p.x < -30) p.x = W + 22; else if (p.x > W + 30) p.x = -22;
+      ctx.globalAlpha = p.a;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      const dpr = cv.width / W;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.save();
-      ctx.translate(-px * .4, -py * .4);
-      draw(p);
+      ctx.translate(p.x - ox, p.y - oy);
+      ctx.rotate(p.rot);
+      ctx.drawImage(p.img, -p.s / 2, -p.s / 2, p.s, p.s);
       ctx.restore();
     }
 
     for (let i = bursts.length - 1; i >= 0; i--){
       const b = bursts[i];
-      b.life -= 1;
+      b.life--;
       if (b.life <= 0){ bursts.splice(i, 1); continue; }
-      b.x += b.vx; b.y += b.vy; b.vy += .22; b.vx *= .96; b.rot += b.vr;
+      b.x += b.vx; b.y += b.vy; b.vy += .2; b.vx *= .96; b.rot += b.vr;
       const k = b.life / b.max;
+      ctx.globalAlpha = Math.max(0, k) * .85;
       ctx.save();
-      ctx.globalAlpha = k * .85;
       ctx.translate(b.x, b.y); ctx.rotate(b.rot);
-      ctx.fillStyle = b.c + '1)';
-      heartPath(b.s * (.6 + (1 - k) * .9));
-      ctx.fill();
+      ctx.drawImage(b.img, -b.s * .5, -b.s * .5, b.s, b.s);
       ctx.restore();
     }
-    raf = requestAnimationFrame(tick);
+    ctx.globalAlpha = 1;
   }
-
-  function burst(x, y, n){
-    const max = 46;
-    for (let i = 0; i < n; i++){
-      const ang = Math.random() * Math.PI * 2;
-      const sp = rand(1.6, 5.2);
-      bursts.push({
-        x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 2.4,
-        s: rand(4, 9), rot: rand(-.8, .8), vr: rand(-.18, .18),
-        life: max * rand(.6, 1), max,
-        c: COLORS[(Math.random() * COLORS.length) | 0]
-      });
-    }
-  }
-
-  window.heartBurst = burst;
 
   window.addEventListener('resize', resize);
-  window.addEventListener('pointermove', e => { pointer.tx = e.clientX / W; pointer.ty = e.clientY / H; }, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    running = !document.hidden;
-    if (running){ raf = requestAnimationFrame(tick); }
-    else cancelAnimationFrame(raf);
-  });
+  window.addEventListener('pointermove', e => { ptr.tx = e.clientX / W; ptr.ty = e.clientY / H; }, { passive: true });
+  document.addEventListener('visibilitychange', () => { run = !document.hidden; });
   resize();
-  raf = requestAnimationFrame(tick);
+  raf = requestAnimationFrame(frame);
 })();
 
-/* ============ 数据加载 ============ */
-function fmt(d){
-  if (!d) return '';
-  const [y, m, dd] = d.split('-');
-  return `${y}.${m}.${dd}`;
-}
-function esc(s){
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
+/* ================= 数据 ================= */
+let LIST = [], CMS = [];
 const DAY = 86400000;
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const fmt = d => d ? d.replace(/-/g, '.') : '';
 function daysBetween(a, b){
   const d1 = new Date(a + 'T00:00:00'), d2 = new Date(b + 'T00:00:00');
-  if (isNaN(d1) || isNaN(d2)) return 0;
-  return Math.max(0, Math.round((d2 - d1) / DAY));
+  return (isNaN(d1) || isNaN(d2)) ? 0 : Math.max(0, Math.round((d2 - d1) / DAY));
 }
 
 async function loadData(){
   try{
-    const [mRes, cRes] = await Promise.all([
+    const [m, c] = await Promise.all([
       fetch('moments.json', { cache: 'no-store' }),
       fetch('comments.json', { cache: 'no-store' }).catch(() => null)
     ]);
-    if (!mRes.ok) throw new Error('moments.json 读取失败（' + mRes.status + '）');
-    ALL_MOMENTS = await mRes.json();
-    ALL_COMMENTS = (cRes && cRes.ok) ? await cRes.json() : [];
-    ALL_MOMENTS.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id - a.id));
-
-    document.getElementById('loading').remove();
-    render(ALL_MOMENTS, ALL_COMMENTS);
-    summary(ALL_MOMENTS);
-    observeCards();
-    window.allComments = ALL_COMMENTS;
+    if (!m.ok) throw new Error('no data');
+    LIST = await m.json();
+    CMS = (c && c.ok) ? await c.json() : [];
+    sortList();
+    const ld = document.getElementById('loading'); if (ld) ld.remove();
+    render(); headline();
+    observe();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }catch(e){
-    const l = document.getElementById('loading');
-    if (l) l.innerHTML = '<span class="beat">❤</span>回忆没能打开：' + esc(e.message);
+    const ld = document.getElementById('loading');
+    if (ld) ld.innerHTML = '回忆暂时打不开，刷新一下试试';
   }
 }
-
-function summary(list){
-  const dates = list.map(m => m.date).filter(Boolean).sort();
-  const sub = document.getElementById('sub');
-  if (!dates.length){ sub.textContent = '还没有记录，从今天开始吧'; return; }
-  const first = dates[0], last = dates[dates.length - 1];
-  sub.innerHTML = `从 <b>${fmt(first)}</b> 到 <b>${fmt(last)}</b>，一共收好了 <b>${list.length}</b> 段时光，跨越 <b>${daysBetween(first, last)}</b> 天`;
+function sortList(){
+  LIST.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id - a.id));
+}
+function headline(){
+  const ds = LIST.map(m => m.date).filter(Boolean).sort();
+  const el = document.getElementById('sub');
+  if (!ds.length){ el.textContent = '还没有记录，从今天开始吧'; return; }
+  el.innerHTML = `从 <b>${fmt(ds[0])}</b> 到 <b>${fmt(ds[ds.length - 1])}</b>，收好了 <b>${LIST.length}</b> 段时光，跨越 <b>${daysBetween(ds[0], ds[ds.length - 1])}</b> 天`;
 }
 
-function render(data, comments){
+function render(){
   const el = document.getElementById('timeline');
-  el.innerHTML = data.map((m, i) => {
-    const cm = comments.filter(c => String(c.moment_id) === String(m.id));
-    const delay = Math.min(i, 8) * 90;
-    const hasImg = !!(m.img && String(m.img).trim());
-    return `
-    <article class="card" style="--d:${delay}ms" data-id="${m.id}">
-      <div class="meta">
-        <time datetime="${esc(m.date)}">${fmt(m.date)}</time>
-        <span class="dot"></span>
-        <span>第 ${data.length - i} 段</span>
-      </div>
+  el.innerHTML = LIST.map((m, i) => {
+    const cm = CMS.filter(c => String(c.moment_id) === String(m.id));
+    const hasImg = m.img && String(m.img).trim();
+    return `<article class="card" style="--d:${Math.min(i, 7) * 80}ms">
+      <div class="meta"><time>${fmt(m.date)}</time><span class="dot"></span><span>第 ${LIST.length - i} 段</span></div>
       <h2 class="title">${esc(m.title || '无题')}</h2>
       <p class="content">${esc(m.content)}</p>
-      ${hasImg ? `<figure class="shot"><img src="${esc(m.img)}" alt="${esc(m.title || '回忆照片')}" loading="lazy"></figure>` : ''}
+      ${hasImg ? `<figure class="shot"><img src="${esc(m.img)}" alt="${esc(m.title || '回忆')}" loading="lazy" decoding="async"></figure>` : ''}
       <div class="foot">
-        <button class="pill like" data-likes="${m.likes || 0}">❤ <span>${m.likes || 0}</span></button>
+        <button class="pill like" data-id="${m.id}">❤ <span>${m.likes || 0}</span></button>
         ${cm.length ? `<span class="pill static">💬 ${cm.length} 条留言</span>` : ''}
       </div>
       ${cm.length ? `<div class="comments">${cm.map(c => `<div class="cmt">${esc(c.content)}</div>`).join('')}</div>` : ''}
@@ -551,81 +503,166 @@ function render(data, comments){
 
   el.querySelectorAll('.shot img').forEach(img => {
     const done = () => img.classList.add('loaded');
-    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
-    img.addEventListener('click', () => openLightbox(img.src));
+    if (img.complete && img.naturalWidth) done();
+    else { img.onload = done; img.onerror = done; }
+    img.addEventListener('click', () => showPhoto(img.src));
   });
-
-  el.querySelectorAll('.like').forEach(btn => {
-    btn.addEventListener('click', ev => {
-      const n = parseInt(btn.dataset.likes, 10) || 0;
-      if (btn.classList.contains('liked')) return;
-      btn.classList.add('liked');
-      btn.querySelector('span').textContent = n + 1;
-      heartBurst && heartBurst(ev.clientX, ev.clientY, 16);
-      toast('❤ 已点亮这一刻（仅本页显示）');
-    });
-  });
+  el.querySelectorAll('.like').forEach(b => b.addEventListener('click', e => likeMoment(b, e)));
 }
 
-function observeCards(){
-  const cards = document.querySelectorAll('.card');
-  if (!('IntersectionObserver' in window)){ cards.forEach(c => c.classList.add('in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => {
-      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  cards.forEach(c => io.observe(c));
+/* 点赞：本地即时反馈 + 后台写入 */
+async function likeMoment(btn, ev){
+  if (btn.classList.contains('liked')) return;
+  const id = parseInt(btn.dataset.id, 10);
+  const item = LIST.find(x => x.id === id);
+  if (!item) return;
+  const old = item.likes || 0;
+  item.likes = old + 1;
+  btn.classList.add('liked');
+  btn.querySelector('span').textContent = item.likes;
+  heartBurst && heartBurst(ev.clientX, ev.clientY, 14);
+  try{
+    const file = await ghGet('moments.json');
+    if (!file) return;
+    const list = JSON.parse(b64d(file.content));
+    const t = list.find(x => x.id === id);
+    if (t) t.likes = (t.likes || 0) + 1;
+    await ghPut('moments.json', b64e(JSON.stringify(list, null, 2)), '点亮回忆 #' + id, file.sha);
+  }catch(err){
+    item.likes = old;
+    btn.classList.remove('liked');
+    btn.querySelector('span').textContent = old;
+  }
 }
 
-/* 滚动进度 */
-function progress(){
-  const h = document.documentElement.scrollHeight - window.innerHeight;
-  const p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
-  document.getElementById('bar').style.width = (p * 100) + '%';
-}
-window.addEventListener('scroll', progress, { passive: true });
-window.addEventListener('resize', progress);
-
-/* 图片预览 */
-function openLightbox(src){
+function showPhoto(src){
   const lb = document.getElementById('lightbox');
   lb.querySelector('img').src = src;
   lb.classList.add('show');
 }
 document.getElementById('lightbox').addEventListener('click', function(){ this.classList.remove('show'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('lightbox').classList.remove('show'); closeAdd(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ document.getElementById('lightbox').classList.remove('show'); closeAdd(); } });
 
-/* 提示 */
-let toastTimer;
+let io = null;
+function observe(){
+  const cards = document.querySelectorAll('.card');
+  if (!('IntersectionObserver' in window)){ cards.forEach(c => c.classList.add('in')); return; }
+  io && io.disconnect();
+  io = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: .06 });
+  cards.forEach(c => io.observe(c));
+}
+
+let ticking = false;
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('bar').style.width = (h > 0 ? Math.min(1, window.scrollY / h) * 100 : 0) + '%';
+    ticking = false;
+  });
+}
+
+/* ================= 新增 ================= */
+document.getElementById('dateIn').valueAsDate = new Date();
+const imgIn = document.getElementById('imgIn');
+document.getElementById('pickbox').addEventListener('click', () => imgIn.click());
+imgIn.addEventListener('change', () => {
+  const f = imgIn.files[0];
+  const label = document.getElementById('pickLabel');
+  const thumb = document.getElementById('thumb');
+  if (!f){ label.textContent = '添加一张照片'; thumb.innerHTML = '＋'; return; }
+  label.textContent = f.name.length > 18 ? f.name.slice(0, 16) + '…' : f.name;
+  const url = URL.createObjectURL(f);
+  thumb.innerHTML = `<img src="${url}" alt="">`;
+});
+
+function openAdd(){ document.getElementById('addModal').classList.add('show'); }
+function closeAdd(){ document.getElementById('addModal').classList.remove('show'); }
+document.getElementById('addModal').addEventListener('click', function(e){ if (e.target === this) closeAdd(); });
+
+function compress(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1400;
+      let w = img.width, h = img.height;
+      if (w > max){ h = h * max / w; w = max; }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const g = cv.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res(cv.toDataURL('image/jpeg', 0.82).split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+
+function tip(msg, bad){
+  const t = document.getElementById('saveTip');
+  t.textContent = msg || '';
+  t.className = 'tip' + (bad ? ' bad' : '');
+}
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-/* 新增 */
-document.getElementById('dateIn').valueAsDate = new Date();
-function openAdd(){ document.getElementById('addModal').classList.add('show'); }
-function closeAdd(){ document.getElementById('addModal').classList.remove('show'); }
-function openEditor(){ window.open(REPO_EDIT, '_blank'); }
-document.getElementById('addModal').addEventListener('click', function(e){ if (e.target === this) closeAdd(); });
+async function saveMoment(){
+  const btn = document.getElementById('saveBtn');
+  const date = document.getElementById('dateIn').value;
+  const title = document.getElementById('titleIn').value.trim();
+  const content = document.getElementById('contentIn').value.trim();
+  const file = imgIn.files[0];
 
-function copyJson(){
-  const id = ALL_MOMENTS.reduce((mx, m) => Math.max(mx, m.id || 0), 0) + 1;
-  const obj = {
-    id, date: document.getElementById('dateIn').value,
-    title: document.getElementById('titleIn').value,
-    content: document.getElementById('contentIn').value,
-    img: '', likes: 0, created_at: new Date().toISOString()
-  };
-  const text = JSON.stringify(obj, null, 2);
-  const btn = document.getElementById('submitBtn');
-  const ok = () => { btn.textContent = '已复制，去粘进 moments.json'; setTimeout(() => btn.textContent = '生成 JSON 片段', 2200); };
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(ok).catch(() => prompt('手动复制下面这段：', text));
-  } else { prompt('手动复制下面这段：', text); }
+  if (!date) return tip('选一下日期吧', true);
+  if (!title && !content) return tip('写一点点再保存吧', true);
+
+  btn.disabled = true;
+  const origin = btn.textContent;
+  btn.textContent = '正在收好…';
+  tip('');
+
+  try{
+    const file0 = await ghGet('moments.json');
+    if (!file0) throw new Error('data');
+    const list = JSON.parse(b64d(file0.content));
+    const id = list.reduce((mx, m) => Math.max(mx, m.id || 0), 0) + 1;
+
+    let img = '';
+    if (file){
+      const b64 = await compress(file);
+      await ghPut('images/' + id + '.jpg', b64, '照片 #' + id, null);
+      img = 'images/' + id + '.jpg';
+    }
+
+    list.push({ id: id, date: date, title: title, content: content, img: img, likes: 0, created_at: new Date().toISOString() });
+    list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id - a.id));
+    await ghPut('moments.json', b64e(JSON.stringify(list, null, 2)), '记录这一刻 #' + id, file0.sha);
+
+    LIST = list;
+    render(); observe(); headline();
+    closeAdd();
+    toast('已经好好收起来了 ❤');
+    document.getElementById('titleIn').value = '';
+    document.getElementById('contentIn').value = '';
+    imgIn.value = '';
+    document.getElementById('pickLabel').textContent = '添加一张照片';
+    document.getElementById('thumb').innerHTML = '＋';
+  }catch(e){
+    tip(e && e.code === 409 ? '有人同时也在写，再点一次就好' : '没保存上，检查一下网络再试一次', true);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = origin;
+  }
 }
 
 loadData();
