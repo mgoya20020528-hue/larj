@@ -344,148 +344,213 @@ h1{animation-delay:.2s}
   background:transparent;
 }
 
-/* 中心柔光：让心像被一盏灯照着 */
-#intro .glow{
-  position:absolute; left:50%; top:50%; width:min(84vw,400px); height:min(84vw,400px);
-  margin-left:calc(min(84vw,400px) / -2); margin-top:calc(min(84vw,400px) / -2);
-  z-index:3; pointer-events:none; border-radius:50%;
-  background:radial-gradient(circle, rgba(255,255,255,.92) 0%, rgba(255,247,250,.5) 46%, rgba(255,247,250,0) 70%);
-  transition:opacity .42s cubic-bezier(.4,0,.4,1);
-}
-#intro.tap .glow{opacity:0}
-
 /* 两片幕 */
 #intro .veil{
   position:absolute; left:0; width:100%; height:50.4%; z-index:1;
   will-change:transform; backface-visibility:hidden;
-  transition:transform .9s cubic-bezier(.66,.01,.28,1);
+  transition:transform .96s cubic-bezier(.62,.02,.3,1);
 }
 #intro .veil.top{
   top:0;
-  background:linear-gradient(180deg,#fff7f4 0%,#fceef4 52%,#f6e4ee 100%);
+  background:
+    radial-gradient(120% 90% at 50% 108%, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#fff6f2 0%,#fdefee 26%,#fbe8f1 72%,#f5e0ec 100%);
 }
 #intro .veil.bot{
   bottom:0;
-  background:linear-gradient(180deg,#f6e4ee 0%,#fceef4 48%,#fff7f4 100%);
+  background:
+    radial-gradient(120% 90% at 50% -8%, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#f5e0ec 0%,#fbe8f1 28%,#fdefee 74%,#fff6f2 100%);
 }
-/* 幕的边缘，像有光从缝里漏出来 */
-#intro .veil::after{
-  content:''; position:absolute; left:0; right:0; height:20px; pointer-events:none;
-  opacity:0; transition:opacity .3s ease;
+/* 幕的边缘：一条亮线 + 一层光晕，只有拉开时才出现 */
+#intro .veil .edge{
+  position:absolute; left:0; right:0; height:1.5px; opacity:0;
+  transition:opacity .32s ease;
+  background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,236,243,.9) 26%, rgba(255,255,255,1) 50%, rgba(255,236,243,.9) 74%, rgba(255,255,255,0) 100%);
 }
-#intro.open .veil::after{opacity:1}
-#intro .veil.top::after{bottom:-20px; background:linear-gradient(180deg, rgba(226,158,184,.3) 0%, rgba(226,158,184,0) 100%)}
-#intro .veil.bot::after{top:-20px; background:linear-gradient(0deg, rgba(226,158,184,.3) 0%, rgba(226,158,184,0) 100%)}
-#intro.open .veil.top{transform:translate3d(0,-101.5%,0)}
-#intro.open .veil.bot{transform:translate3d(0,101.5%,0)}
+#intro .veil .edge::after{
+  content:''; position:absolute; left:0; right:0; top:-9px; height:18px;
+  background:radial-gradient(60% 100% at 50% 50%, rgba(255,206,224,.4) 0%, rgba(255,206,224,0) 74%);
+}
+#intro .veil.top .edge{bottom:0}
+#intro .veil.bot .edge{top:0}
+#intro.open .veil .edge{opacity:1}
+#intro.open .veil.top{transform:translate3d(0,-101.2%,0)}
+#intro.open .veil.bot{transform:translate3d(0,101.2%,0)}
 #intro.gone{display:none}
 
-/* 飘着的一点微尘，让静止的画面也活着 */
+/* 四角压暗，光才立得住 */
+#intro .vignette{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(76% 50% at 50% 46%, rgba(240,216,229,0) 0%, rgba(240,216,229,0) 44%, rgba(238,209,224,.34) 76%, rgba(232,199,217,.62) 100%);
+  transition:opacity .55s ease;
+}
+#intro.tap .vignette{opacity:0}
+
+/* 心后面那团光，会呼吸 */
+#intro .bgGlow{
+  position:absolute; left:50%; top:44%; width:min(112vw,470px); height:min(112vw,470px);
+  margin-left:calc(min(112vw,470px) / -2); margin-top:calc(min(112vw,470px) / -2);
+  z-index:2; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,252,253,.9) 0%, rgba(255,236,243,.72) 30%, rgba(255,212,226,.26) 56%, rgba(255,212,226,0) 76%);
+  transition:opacity .5s cubic-bezier(.4,0,.4,1), transform .7s cubic-bezier(.3,0,.35,1);
+  animation:glowBreath 5.4s cubic-bezier(.4,0,.4,1) infinite;
+}
+@keyframes glowBreath{0%,100%{opacity:.74; transform:scale(1)}50%{opacity:.96; transform:scale(1.06)}}
+#intro.tap .bgGlow{opacity:0; transform:scale(1.28); transition:opacity .3s cubic-bezier(.4,0,.4,1), transform .8s cubic-bezier(.3,0,.35,1)}
+
+/* 极慢旋转的光丝，像有光从心后面散出来 */
+#intro .rays{
+  position:absolute; left:50%; top:44%; width:min(150vw,640px); height:min(150vw,640px);
+  margin-left:calc(min(150vw,640px) / -2); margin-top:calc(min(150vw,640px) / -2);
+  z-index:2; pointer-events:none; opacity:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.5) 0deg, rgba(255,255,255,0) 7.2deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, transparent 0 30%, #000 46%, rgba(0,0,0,.45) 66%, transparent 78%);
+          mask-image:radial-gradient(circle at 50% 50%, transparent 0 30%, #000 46%, rgba(0,0,0,.45) 66%, transparent 78%);
+  animation:raySpin 34s linear infinite;
+  transition:opacity 1.1s ease;
+}
+@keyframes raySpin{to{transform:rotate(360deg)}}
+#intro.ready .rays{opacity:.38}
+
+/* 飘着的微尘 */
 #intro .spark{
   position:absolute; z-index:2; width:4px; height:4px; border-radius:50%;
-  background:radial-gradient(circle, rgba(255,255,255,.95), rgba(247,166,190,.55) 60%, transparent 72%);
-  opacity:0; animation:sparkFloat 6.5s ease-in-out infinite;
+  background:radial-gradient(circle, rgba(255,255,255,.98), rgba(247,166,190,.6) 58%, transparent 72%);
+  opacity:0; animation:sparkFloat 7s cubic-bezier(.4,0,.6,1) infinite;
 }
 @keyframes sparkFloat{
-  0%{opacity:0; transform:translate3d(0,8px,0) scale(.8)}
-  22%{opacity:.85}
-  70%{opacity:.5}
-  100%{opacity:0; transform:translate3d(0,-46px,0) scale(1.15)}
+  0%{opacity:0; transform:translate3d(0,10px,0) scale(.7)}
+  20%{opacity:.9}
+  68%{opacity:.45}
+  100%{opacity:0; transform:translate3d(2px,-56px,0) scale(1.2)}
 }
 
-/* 中缝微光 */
+/* 中缝 / 光束 / 柔光 */
 #intro .seam{
-  position:absolute; left:0; right:0; top:50%; height:1px; margin-top:-.5px; z-index:5;
-  background:linear-gradient(90deg,transparent 0%,rgba(239,127,157,.26) 18%,rgba(255,196,210,.9) 50%,rgba(239,127,157,.26) 82%,transparent 100%);
-  opacity:0; transition:opacity .5s ease; filter:blur(.3px);
+  position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; z-index:6;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,214,229,.5) 16%,rgba(255,255,255,.95) 50%,rgba(255,214,229,.5) 84%,transparent 100%);
+  opacity:0; filter:blur(.6px);
 }
-#intro.open .seam{animation:seamLight .46s cubic-bezier(.3,0,.4,1) forwards}
-@keyframes seamLight{0%{opacity:0}34%{opacity:.75}100%{opacity:0}}
+#intro.open .seam{animation:seamLight .6s cubic-bezier(.25,.6,.3,1) forwards}
+@keyframes seamLight{0%{opacity:0; transform:scaleX(.5)}30%{opacity:.9; transform:scaleX(1)}100%{opacity:0; transform:scaleX(1.06)}}
 
-/* 开幕柔光 */
+#intro .beam{
+  position:absolute; left:0; right:0; top:50%; height:26px; margin-top:-13px; z-index:6; pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 50%, rgba(255,255,255,.9) 0%, rgba(255,222,234,.45) 46%, rgba(255,222,234,0) 78%);
+  opacity:0; transform:scaleX(.3);
+}
+#intro.open .beam{animation:beamOut .82s cubic-bezier(.22,.6,.3,1) forwards}
+@keyframes beamOut{
+  0%{opacity:0; transform:scaleX(.3)}
+  24%{opacity:.85; transform:scaleX(.7)}
+  100%{opacity:0; transform:scaleX(1.16)}
+}
+
 #intro .flash{
-  position:absolute; inset:0; z-index:7; pointer-events:none;
-  background:radial-gradient(58% 34% at 50% 50%, rgba(255,252,253,.55) 0%, rgba(255,252,253,.18) 52%, rgba(255,255,255,0) 78%);
+  position:absolute; inset:0; z-index:9; pointer-events:none;
+  background:radial-gradient(56% 30% at 50% 50%, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 54%, rgba(255,255,255,0) 82%);
   opacity:0;
 }
-#intro.open .flash{animation:flashLight .86s cubic-bezier(.3,0,.4,1) .1s forwards}
-@keyframes flashLight{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
+#intro.open .flash{animation:flashLight .9s cubic-bezier(.3,0,.4,1) .06s forwards}
+@keyframes flashLight{0%{opacity:0}24%{opacity:.22}100%{opacity:0}}
 
 /* 中心：心 + 进度环 */
 .core{
-  position:relative; z-index:8; text-align:center;
-  transform-origin:50% 42%;
+  position:relative; z-index:8; text-align:center; transform-origin:50% 40%;
 }
-#intro.tap .core{animation:coreOut .66s cubic-bezier(.42,0,.3,1) forwards}
+#intro.tap .core{animation:coreOut .7s cubic-bezier(.42,0,.3,1) forwards}
 @keyframes coreOut{
   0%{opacity:1; transform:scale(1) translateY(0)}
-  16%{opacity:1; transform:scale(1.05) translateY(0)}
-  100%{opacity:0; transform:scale(.84) translateY(-6px)}
+  15%{opacity:1; transform:scale(1.055) translateY(0)}
+  52%{opacity:.85; transform:scale(1.01) translateY(-2px)}
+  100%{opacity:0; transform:scale(.86) translateY(-8px)}
 }
 .core .ripple{
   position:absolute; left:50%; top:50%; width:124px; height:124px; margin:-62px 0 0 -62px;
-  border-radius:50%; border:1px solid rgba(239,127,157,.42); opacity:0; pointer-events:none;
+  border-radius:50%; border:1px solid rgba(239,127,157,.4); opacity:0; pointer-events:none;
 }
-#intro.tap .ripple{animation:coreRipple 1s cubic-bezier(.22,.6,.3,1) forwards}
-@keyframes coreRipple{
-  0%{opacity:.75; transform:scale(.86)}
-  100%{opacity:0; transform:scale(2.15)}
-}
-.core .ringwrap{position:relative; width:132px; height:132px; margin:0 auto}
-#intro.ready .ringwrap{animation:ringPulse 1.5s cubic-bezier(.35,0,.4,1) infinite}
-@keyframes ringPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.045)}68%{transform:scale(1.015)}}
-.core .ring{position:absolute; inset:0; width:132px; height:132px; transform:rotate(-90deg)}
-.core .ring circle{fill:none; stroke:rgba(239,127,157,.13); stroke-width:1.4}
-.core .ring .p{stroke:#f6b3c6; stroke-width:2; stroke-linecap:round; transition:stroke .5s ease}
-#intro.ready .ring .p{stroke:#ef8dab}
+#intro.tap .ripple{animation:coreRipple 1.05s cubic-bezier(.22,.6,.3,1) forwards}
+@keyframes coreRipple{0%{opacity:.8; transform:scale(.85)}100%{opacity:0; transform:scale(2.2)}}
 
-.core .ring2{position:absolute; left:-6px; top:-6px; width:144px; height:144px; opacity:.5; animation:spin 9s linear infinite}
-.core .ring2 circle{fill:none; stroke:rgba(239,127,157,.28); stroke-width:1}
+.core .ringwrap{position:relative; width:132px; height:132px; margin:0 auto}
+#intro.ready .ringwrap{animation:ringPulse 1.56s cubic-bezier(.35,0,.4,1) infinite}
+@keyframes ringPulse{0%,100%{transform:scale(1)}38%{transform:scale(1.05)}66%{transform:scale(1.02)}}
+.core .ring{position:absolute; inset:0; width:132px; height:132px; transform:rotate(-90deg)}
+.core .ring circle{fill:none; stroke:rgba(239,127,157,.12); stroke-width:1.3}
+.core .ring .p{stroke:#f9c3d3; stroke-width:2; stroke-linecap:round; transition:stroke .6s ease}
+.core .ring .tip{opacity:0; transition:opacity .5s ease}
+#intro.ready .ring .p{stroke:#ef8dab}
+#intro.ready .ring .tip{opacity:1}
+.core .ring .tip circle{stroke:none; fill:url(#tipg)}
+
+.core .ticks{position:absolute; left:-3px; top:-3px; width:138px; height:138px; opacity:.55}
+.core .ticks line{stroke:rgba(239,127,157,.2); stroke-width:1}
+
+.core .ring2{position:absolute; left:-7px; top:-7px; width:146px; height:146px; opacity:.45; animation:spin 11s linear infinite}
+.core .ring2 circle{fill:none; stroke:rgba(239,127,157,.26); stroke-width:1; stroke-dasharray:3 9}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+.core .heartHalo{
+  position:absolute; left:50%; top:50%; width:170px; height:170px;
+  margin:-85px 0 0 -85px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(255,225,235,.85) 0%, rgba(250,164,190,.45) 34%, rgba(250,164,190,0) 70%);
+  animation:haloBeat 1.9s cubic-bezier(.4,0,.4,1) infinite;
+}
+@keyframes haloBeat{
+  0%,100%{transform:scale(1); opacity:.55}
+  11%{transform:scale(1.12); opacity:.8}
+  20%{transform:scale(.99); opacity:.5}
+  31%{transform:scale(1.06); opacity:.68}
+  44%{transform:scale(1); opacity:.55}
+}
 .core .heart{
-  position:absolute; left:50%; top:50%; width:64px; height:64px;
+  position:absolute; left:50%; top:50%; width:66px; height:66px;
   transform:translate(-50%,-50%);
-  animation:heartBeat 1.86s cubic-bezier(.4,0,.4,1) infinite;
+}
+.core .heart svg{width:66px; height:66px; display:block}
+.core .heart svg path, .core .heart svg ellipse{transform-box:fill-box}
+.core .heart2{
+  animation:heartBeat 1.9s cubic-bezier(.4,0,.4,1) infinite;
 }
 @keyframes heartBeat{
   0%,100%{transform:translate(-50%,-50%) scale(1)}
-  11%{transform:translate(-50%,-50%) scale(1.085)}
+  11%{transform:translate(-50%,-50%) scale(1.09)}
   20%{transform:translate(-50%,-50%) scale(.972)}
-  31%{transform:translate(-50%,-50%) scale(1.038)}
+  31%{transform:translate(-50%,-50%) scale(1.04)}
   44%{transform:translate(-50%,-50%) scale(1)}
 }
 .core .heart svg{width:100%; height:100%; display:block}
-.core .heart svg path{filter:drop-shadow(0 5px 12px rgba(226,108,146,.25))}
 
 .core .w1{
-  margin:16px 0 0; font-size:12px; letter-spacing:3.4px; color:#bd93a2;
-  transition:opacity .3s ease;
+  margin:17px 0 0; font-size:12px; letter-spacing:3.6px; color:#b98d9e;
 }
 .core .hint{
-  margin:11px 0 0; font-size:11px; letter-spacing:2.6px; color:#cf9daf;
+  margin:12px 0 0; font-size:11px; letter-spacing:2.8px; color:#cd9aad;
   opacity:0; transform:translateY(4px);
-  transition:opacity .6s cubic-bezier(.3,0,.4,1), transform .6s cubic-bezier(.3,0,.4,1);
+  transition:opacity .65s cubic-bezier(.3,0,.4,1), transform .65s cubic-bezier(.3,0,.4,1);
 }
-#intro.ready .hint{opacity:1; transform:none; animation:hintBob 2.1s cubic-bezier(.4,0,.4,1) infinite}
-@keyframes hintBob{0%,100%{transform:translateY(0); opacity:.78}50%{transform:translateY(-3px); opacity:1}}
+#intro.ready .hint{opacity:1; transform:none; animation:hintBob 2.2s cubic-bezier(.4,0,.4,1) infinite}
+@keyframes hintBob{0%,100%{transform:translateY(0); opacity:.72}50%{transform:translateY(-3px); opacity:1}}
 
-/* 心跳线：两层，一层晕一层线，两端渐隐 */
+/* 心跳线：一层光晕 + 一层实线，两端渐隐 */
 .ecg{
   position:absolute; left:0; right:0; top:50%; height:72px; margin-top:-36px; z-index:6;
-  opacity:0; transition:opacity .2s ease; pointer-events:none;
+  opacity:0; transition:opacity .22s ease; pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
           mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 #intro.line .ecg{opacity:1}
-#intro.open .ecg{opacity:0; transition:opacity .42s ease .1s}
+#intro.open .ecg{opacity:0; transition:opacity .45s ease .08s}
 .ecg svg{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible}
 .ecg path{fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke}
-.ecg .halo{stroke:rgba(247,150,178,.26); stroke-width:7}
+.ecg .halo{stroke:rgba(247,150,178,.26); stroke-width:8}
 .ecg .spark-line{stroke:#ee7898; stroke-width:2.1}
 .ecg .head{
-  position:absolute; left:0; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px;
-  border-radius:50%; opacity:0; transition:opacity .14s ease;
-  background:radial-gradient(circle, rgba(255,255,255,.98) 0%, rgba(255,205,217,.9) 34%, rgba(239,127,157,.28) 58%, transparent 74%);
+  position:absolute; left:0; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px;
+  border-radius:50%; opacity:0; transition:opacity .16s ease;
+  background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,226,235,.95) 22%, rgba(255,170,193,.5) 44%, rgba(239,127,157,.16) 62%, transparent 76%);
 }
 #intro.line .head{opacity:1}
 #intro.open .head{opacity:0}
@@ -586,36 +651,59 @@ h1{animation-delay:.2s}
 <div id="bar"></div>
 <canvas id="fx"></canvas>
 <div id="intro">
-  <div class="veil top"></div>
-  <div class="veil bot"></div>
-  <div class="glow"></div>
-  <div class="spark" style="left:31%;top:38%;animation-delay:0.0s"></div>
-  <div class="spark" style="left:64%;top:33%;animation-delay:1.1s"></div>
-  <div class="spark" style="left:72%;top:55%;animation-delay:2.2s"></div>
-  <div class="spark" style="left:28%;top:58%;animation-delay:3.1s"></div>
-  <div class="spark" style="left:46%;top:30%;animation-delay:4.2s"></div>
-  <div class="spark" style="left:58%;top:63%;animation-delay:5.0s"></div>
-  <div class="seam"></div>
+  <div class="veil top"><div class="edge"></div></div>
+  <div class="veil bot"><div class="edge"></div></div>
+  <div class="vignette"></div>
+  <div class="bgGlow"></div>
+  <div class="rays"></div>
+  <div class="spark" style="left:30%;top:40%;animation-delay:0.0s"></div>
+  <div class="spark" style="left:66%;top:34%;animation-delay:1.2s"></div>
+  <div class="spark" style="left:73%;top:56%;animation-delay:2.4s"></div>
+  <div class="spark" style="left:27%;top:60%;animation-delay:3.3s"></div>
+  <div class="spark" style="left:45%;top:32%;animation-delay:4.4s"></div>
+  <div class="spark" style="left:59%;top:64%;animation-delay:5.2s"></div>
   <div class="core">
     <div class="ripple"></div>
     <div class="ringwrap">
+      <div class="heartHalo"></div>
+      <svg class="ticks" viewBox="0 0 138 138">
+        <line x1="69.0" y1="5.0" x2="69.0" y2="1.0"/>
+        <line x1="101.0" y1="13.6" x2="103.0" y2="10.1"/>
+        <line x1="124.4" y1="37.0" x2="127.9" y2="35.0"/>
+        <line x1="133.0" y1="69.0" x2="137.0" y2="69.0"/>
+        <line x1="124.4" y1="101.0" x2="127.9" y2="103.0"/>
+        <line x1="101.0" y1="124.4" x2="103.0" y2="127.9"/>
+        <line x1="69.0" y1="133.0" x2="69.0" y2="137.0"/>
+        <line x1="37.0" y1="124.4" x2="35.0" y2="127.9"/>
+        <line x1="13.6" y1="101.0" x2="10.1" y2="103.0"/>
+        <line x1="5.0" y1="69.0" x2="1.0" y2="69.0"/>
+        <line x1="13.6" y1="37.0" x2="10.1" y2="35.0"/>
+        <line x1="37.0" y1="13.6" x2="35.0" y2="10.1"/>
+      </svg>
+      <svg class="ring2" viewBox="0 0 132 132"><circle cx="66" cy="66" r="70" stroke-dasharray="3 9"/></svg>
       <svg class="ring" viewBox="0 0 132 132">
         <circle cx="66" cy="66" r="62"/>
         <circle class="p" cx="66" cy="66" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
       </svg>
-      <svg class="ring2" viewBox="0 0 132 132"><circle cx="66" cy="66" r="70" stroke-dasharray="3 9"/></svg>
       <div class="heart">
-        <svg viewBox="0 0 100 92">
+        <svg viewBox="0 0 100 92" width="66" height="66" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <linearGradient id="hg" x1="0" y1="0" x2="0.9" y2="1">
-              <stop offset="0" stop-color="#ffd4e0"/>
-              <stop offset=".42" stop-color="#f8a0b9"/>
-              <stop offset="1" stop-color="#d873a2"/>
+            <linearGradient id="heartGrad" x1="0.1" y1="0" x2="0.86" y2="1">
+              <stop offset="0" stop-color="#ffe3ec"/>
+              <stop offset=".30" stop-color="#f9a6c0"/>
+              <stopoffset=".70"stop-color="#ea7fa2"/>
+              <stop offset="1" stop-color="#c96292"/>
             </linearGradient>
+            <radialGradient id="heartSheen" cx="50%" cy="62%" r="58%">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".3"/>
+              <stop offset=".55" stop-color="#ffd7e4" stop-opacity=".12"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
           </defs>
-          <path d="M50 86 C16 64 4 44 4 29 C4 15 15 6 27 6 C37 6 45 13 50 23 C55 13 63 6 73 6 C85 6 96 15 96 29 C96 44 84 64 50 86 Z" fill="url(#hg)"/>
-          <ellipse cx="29" cy="25" rx="10" ry="6.5" fill="#ffffff" opacity=".46" transform="rotate(-26 29 25)"/>
-          <ellipse cx="66" cy="36" rx="16" ry="10" fill="#ffffff" opacity=".07"/>
+          <path d="M50 86 C16 64 4 44 4 29 C4 15 15 6 27 6 C37 6 45 13 50 23 C55 13 63 6 73 6 C85 6 96 15 96 29 C96 44 84 64 50 86 Z" fill="url(#heartGrad)"/>
+          <path d="M50 86 C16 64 4 44 4 29 C4 15 15 6 27 6 C37 6 45 13 50 23 C55 13 63 6 73 6 C85 6 96 15 96 29 C96 44 84 64 50 86 Z" fill="url(#heartSheen)"/>
+          <ellipse cx="28" cy="24" rx="11" ry="6.4" fill="#ffffff" opacity=".5" transform="rotate(-27 28 24)"/>
+          <ellipse cx="39" cy="34" rx="5" ry="3" fill="#ffffff" opacity=".2" transform="rotate(-27 39 34)"/>
         </svg>
       </div>
     </div>
@@ -629,6 +717,8 @@ h1{animation-delay:.2s}
     </svg>
     <div class="head"></div>
   </div>
+  <div class="seam"></div>
+  <div class="beam"></div>
   <div class="flash"></div>
 </div>
 
@@ -1562,7 +1652,11 @@ function revealPage(){
       let pt = null;
       try{ pt = line.getPointAtLength(len * p); }catch(err){ return; }
       head.style.transform = 'translate3d(' + (pt.x * sx).toFixed(1) + 'px,' + (pt.y - 36).toFixed(1) + 'px,0)';
-      if (p >= 0.99 || now - s > 1500){ head.style.opacity = '0'; return; }
+      if (p >= 0.992 || now - s > 1500){
+        head.style.opacity = '0';
+        setTimeout(OPEN, 55);
+        return;
+      }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -1582,21 +1676,22 @@ function revealPage(){
       el.classList.add('line');
       [line, halo].forEach(function(p){
         if (!p) return;
-        p.style.transition = 'stroke-dashoffset .8s cubic-bezier(.34,.03,.3,1)';
+        p.style.transition = 'stroke-dashoffset .78s cubic-bezier(.3,.04,.3,1)';
         p.style.strokeDashoffset = 0;
       });
       runHead();
-    }, 160);
+    }, 150);
+  }
 
-    setTimeout(function(){               /* 线刚落地，画面顺着这道光从中间打开 */
-      el.classList.add('open');
-      revealPage();                      /* 和幕布同时推进，露出来的地方已经有内容 */
-      if (typeof heartBurst === 'function'){
-        try{ heartBurst(innerWidth / 2, innerHeight / 2, 6); }catch(e){}
-      }
-    }, 900);
-
-    setTimeout(FINISH, 1800);
+  /* 线真正走到头的那一刻才开幕：不靠固定秒数，怎么都不会错拍 */
+  function OPEN(){
+    if (el.classList.contains('open')) return;
+    el.classList.add('open');
+    revealPage();
+    if (typeof heartBurst === 'function'){
+      try{ heartBurst(innerWidth / 2, innerHeight / 2, 6); }catch(e){}
+    }
+    setTimeout(FINISH, 1020);
   }
 
   function FINISH(){
