@@ -588,7 +588,7 @@ function readCache(){
 function saveCache(){
   try{ localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), moments: LIST, comments: CMS })); }catch(e){}
 }
-function applyPending(){
+function applyPending(consume){
   try{
     const pend = JSON.parse(localStorage.getItem('larj_pending') || '[]');
     if (!pend.length) return;
@@ -599,7 +599,8 @@ function applyPending(){
       if (Date.now() - new Date(item.created_at || 0).getTime() > 36e5) return;
       LIST.push(item); keep.push(item);
     });
-    localStorage.setItem('larj_pending', JSON.stringify(keep));
+    /* 只有云端已经确认过，才允许把它从待同步里删掉 */
+    if (consume) localStorage.setItem('larj_pending', JSON.stringify(keep));
   }catch(e){}
 }
 function hideLoading(){
@@ -616,9 +617,35 @@ function warmStart(){
   if (c && Array.isArray(c.moments) && c.moments.length){
     LIST = c.moments;
     CMS = Array.isArray(c.comments) ? c.comments : [];
-    applyPending(); sortList(); hideLoading();
+    applyPending(false); sortList(); hideLoading();
     render(true); headline(); observe(); bindScroll();
   }
+}
+
+/* 优先走 GitHub 接口拿最新内容，避开 Pages 的发布与缓存延迟 */
+async function fetchLatest(){
+  try{
+    const r = await fetch(API + 'moments.json?ref=' + BRANCH, { headers: authHeaders(), cache: 'no-store' });
+    if (r.ok){
+      const j = await r.json();
+      const moments = JSON.parse(b64d(j.content));
+      let comments = [];
+      try{
+        const rc = await fetch(API + 'comments.json?ref=' + BRANCH, { headers: authHeaders(), cache: 'no-store' });
+        if (rc.ok) comments = JSON.parse(b64d((await rc.json()).content));
+      }catch(e){}
+      if (Array.isArray(moments) && moments.length) return { moments, comments };
+    }
+  }catch(e){}
+
+  const [m, c] = await Promise.all([
+    fetch('moments.json?t=' + Date.now(), { cache: 'no-store' }),
+    fetch('comments.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+  ]);
+  if (!m.ok) return null;
+  const moments = await m.json();
+  if (!Array.isArray(moments) || !moments.length) return null;
+  return { moments, comments: (c && c.ok) ? await c.json() : [] };
 }
 
 /* 第二段：拉到云端最新数据，若与当前不同就静默替换 */
@@ -626,16 +653,11 @@ async function loadData(){
   const hadCache = LIST.length > 0;
   const before = sig();
   try{
-    const [m, c] = await Promise.all([
-      fetch('moments.json?t=' + Date.now(), { cache: 'no-store' }),
-      fetch('comments.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
-    ]);
-    if (!m.ok) throw new Error('no data');
-    const data = await m.json();
-    if (!Array.isArray(data) || !data.length) throw new Error('empty');
-    LIST = data;
-    CMS = (c && c.ok) ? await c.json() : [];
-    applyPending();
+    const got = await fetchLatest();
+    if (!got) throw new Error('no data');
+    LIST = got.moments;
+    CMS = got.comments || [];
+    applyPending(true);
     sortList();
 
     if (sig() !== before){
