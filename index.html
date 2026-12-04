@@ -124,6 +124,18 @@ h2.title{
   border-left:2px solid rgba(255,183,197,.9);
   border-radius:11px; padding:7px 11px;
 }
+.composer{display:flex; gap:8px; align-items:center; margin-top:2px}
+.composer input{
+  flex:1; min-width:0; padding:9px 12px; font-size:13px; font-family:inherit;
+  border:1px solid rgba(239,127,157,.26); border-radius:11px; outline:none; background:#fff; color:var(--ink);
+}
+.composer input:focus{border-color:rgba(239,127,157,.7); box-shadow:0 0 0 3px rgba(255,183,197,.18)}
+.composer button{
+  flex:none; padding:9px 15px; font-size:13px; font-family:inherit; cursor:pointer;
+  border:none; border-radius:11px; color:#fff; letter-spacing:.5px;
+  background:linear-gradient(135deg,#f494ab,#ef7f9d);
+}
+.composer button:disabled{opacity:.6; cursor:default}
 
 footer{position:relative; z-index:3; text-align:center; margin-top:22px; font-size:11px; letter-spacing:2px; color:#c2afb8}
 footer .heart{display:inline-block; animation:beat2 2.4s ease-in-out infinite}
@@ -495,9 +507,11 @@ function render(){
       ${hasImg ? `<figure class="shot"><img src="${esc(m.img)}" alt="${esc(m.title || '回忆')}" loading="lazy" decoding="async"></figure>` : ''}
       <div class="foot">
         <button class="pill like" data-id="${m.id}">❤ <span>${m.likes || 0}</span></button>
-        ${cm.length ? `<span class="pill static">💬 ${cm.length} 条留言</span>` : ''}
+        <button class="pill cbtn" data-id="${m.id}">💬 <span class="cnum">${cm.length ? cm.length + ' 条留言' : '留言'}</span></button>
       </div>
-      ${cm.length ? `<div class="comments">${cm.map(c => `<div class="cmt">${esc(c.content)}</div>`).join('')}</div>` : ''}
+      <div class="comments" data-cid="${m.id}">
+        ${cm.map(c => `<div class="cmt">${esc(c.content)}</div>`).join('')}
+      </div>
     </article>`;
   }).join('');
 
@@ -508,6 +522,7 @@ function render(){
     img.addEventListener('click', () => showPhoto(img.src));
   });
   el.querySelectorAll('.like').forEach(b => b.addEventListener('click', e => likeMoment(b, e)));
+  el.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () => openComposer(b)));
 }
 
 /* 点赞：本地即时反馈 + 后台写入 */
@@ -533,6 +548,55 @@ async function likeMoment(btn, ev){
     btn.classList.remove('liked');
     btn.querySelector('span').textContent = old;
   }
+}
+
+/* 留言 */
+function openComposer(btn){
+  const id = parseInt(btn.dataset.id, 10);
+  const box = document.querySelector('.comments[data-cid="' + id + '"]');
+  if (!box) return;
+  let comp = box.querySelector('.composer');
+  if (comp){ comp.querySelector('input').focus(); return; }
+
+  comp = document.createElement('div');
+  comp.className = 'composer';
+  comp.innerHTML = `<input type="text" maxlength="200" placeholder="写一句想说的…"><button>发送</button>`;
+  box.appendChild(comp);
+
+  const input = comp.querySelector('input');
+  const send = comp.querySelector('button');
+  input.focus();
+
+  const submit = async () => {
+    const text = input.value.trim();
+    if (!text) return input.focus();
+    send.disabled = true; send.textContent = '发送中';
+    try{
+      const file = await ghGet('comments.json');
+      const list = file ? JSON.parse(b64d(file.content)) : [];
+      const nid = list.reduce((mx, c) => Math.max(mx, c.id || 0), 0) + 1;
+      const entry = { id: nid, moment_id: id, content: text, created_at: new Date().toISOString() };
+      list.push(entry);
+      await ghPut('comments.json', b64e(JSON.stringify(list, null, 2)), '留言 #' + nid, file ? file.sha : null);
+      CMS.push(entry);
+
+      const div = document.createElement('div');
+      div.className = 'cmt';
+      div.textContent = text;
+      box.insertBefore(div, comp);
+      comp.remove();
+
+      const total = box.querySelectorAll('.cmt').length;
+      const cnum = btn.querySelector('.cnum');
+      if (cnum) cnum.textContent = total + ' 条留言';
+      heartBurst && heartBurst(window.innerWidth / 2, window.innerHeight * .6, 8);
+    }catch(e){
+      send.disabled = false; send.textContent = '发送';
+      toast(e && e.code === 409 ? '刚刚有人也在写，再点一次' : '没发出去，检查网络再试一次');
+    }
+  };
+  send.addEventListener('click', submit);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
 }
 
 function showPhoto(src){
