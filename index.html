@@ -978,11 +978,14 @@ function applyPending(consume){
     const ids = new Set(LIST.map(x => x.id));
     const keep = [];
     pend.forEach(item => {
+      /* 云端已经有这条了：同步完成，不必再挂着 */
       if (ids.has(item.id)) return;
-      if (Date.now() - new Date(item.created_at || 0).getTime() > 36e5) return;
+      const age = Date.now() - new Date(item.created_at || 0).getTime();
+      if (age > 36e5) return;
+      /* 云端没有、又已经过了缓冲期：这条是被删掉的，别再拿旧缓存把它复活 */
+      if (consume && age > 180000) return;
       LIST.push(item); keep.push(item);
     });
-    /* 只有云端已经确认过，才允许把它从待同步里删掉 */
     if (consume) localStorage.setItem('larj_pending', JSON.stringify(keep));
   }catch(e){}
 }
