@@ -338,65 +338,157 @@ h1{animation-delay:.2s}
 
 /* ================= 开场：心 → 心跳线 → 从中间开幕 ================= */
 #intro{
-  position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center;
-  touch-action:none; overflow:hidden;
+  position:fixed; inset:0; z-index:95; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  touch-action:none; -webkit-tap-highlight-color:transparent;
+  background:transparent;
 }
+
+/* 中心柔光：让心像被一盏灯照着 */
+#intro .glow{
+  position:absolute; left:50%; top:50%; width:min(84vw,400px); height:min(84vw,400px);
+  margin-left:calc(min(84vw,400px) / -2); margin-top:calc(min(84vw,400px) / -2);
+  z-index:3; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.92) 0%, rgba(255,247,250,.5) 46%, rgba(255,247,250,0) 70%);
+  transition:opacity .42s cubic-bezier(.4,0,.4,1);
+}
+#intro.tap .glow{opacity:0}
+
+/* 两片幕 */
 #intro .veil{
-  position:absolute; left:0; width:100%; height:50.5%;
-  background:linear-gradient(180deg,#fffaf7 0%,#fdeff3 55%,#f9edf6 100%);
-  transition:transform .9s cubic-bezier(.72,0,.28,1);
+  position:absolute; left:0; width:100%; height:50.4%; z-index:1;
+  will-change:transform; backface-visibility:hidden;
+  transition:transform .9s cubic-bezier(.66,.01,.28,1);
 }
-#intro .veil.top{top:0; background:linear-gradient(180deg,#fffaf7 0%,#fdeff3 60%,#f9edf6 100%)}
-#intro .veil.bot{bottom:0; background:linear-gradient(180deg,#f9edf6 0%,#fdeff3 40%,#fffaf7 100%)}
-#intro.open .veil.top{transform:translateY(-101%)}
-#intro.open .veil.bot{transform:translateY(101%)}
+#intro .veil.top{
+  top:0;
+  background:linear-gradient(180deg,#fff7f4 0%,#fceef4 52%,#f6e4ee 100%);
+}
+#intro .veil.bot{
+  bottom:0;
+  background:linear-gradient(180deg,#f6e4ee 0%,#fceef4 48%,#fff7f4 100%);
+}
+/* 幕的边缘，像有光从缝里漏出来 */
+#intro .veil::after{
+  content:''; position:absolute; left:0; right:0; height:20px; pointer-events:none;
+  opacity:0; transition:opacity .3s ease;
+}
+#intro.open .veil::after{opacity:1}
+#intro .veil.top::after{bottom:-20px; background:linear-gradient(180deg, rgba(226,158,184,.3) 0%, rgba(226,158,184,0) 100%)}
+#intro .veil.bot::after{top:-20px; background:linear-gradient(0deg, rgba(226,158,184,.3) 0%, rgba(226,158,184,0) 100%)}
+#intro.open .veil.top{transform:translate3d(0,-101.5%,0)}
+#intro.open .veil.bot{transform:translate3d(0,101.5%,0)}
 #intro.gone{display:none}
 
+/* 飘着的一点微尘，让静止的画面也活着 */
+#intro .spark{
+  position:absolute; z-index:2; width:4px; height:4px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.95), rgba(247,166,190,.55) 60%, transparent 72%);
+  opacity:0; animation:sparkFloat 6.5s ease-in-out infinite;
+}
+@keyframes sparkFloat{
+  0%{opacity:0; transform:translate3d(0,8px,0) scale(.8)}
+  22%{opacity:.85}
+  70%{opacity:.5}
+  100%{opacity:0; transform:translate3d(0,-46px,0) scale(1.15)}
+}
+
+/* 中缝微光 */
+#intro .seam{
+  position:absolute; left:0; right:0; top:50%; height:1px; margin-top:-.5px; z-index:5;
+  background:linear-gradient(90deg,transparent 0%,rgba(239,127,157,.26) 18%,rgba(255,196,210,.9) 50%,rgba(239,127,157,.26) 82%,transparent 100%);
+  opacity:0; transition:opacity .5s ease; filter:blur(.3px);
+}
+#intro.open .seam{animation:seamLight .46s cubic-bezier(.3,0,.4,1) forwards}
+@keyframes seamLight{0%{opacity:0}34%{opacity:.75}100%{opacity:0}}
+
+/* 开幕柔光 */
+#intro .flash{
+  position:absolute; inset:0; z-index:7; pointer-events:none;
+  background:radial-gradient(58% 34% at 50% 50%, rgba(255,252,253,.55) 0%, rgba(255,252,253,.18) 52%, rgba(255,255,255,0) 78%);
+  opacity:0;
+}
+#intro.open .flash{animation:flashLight .86s cubic-bezier(.3,0,.4,1) .1s forwards}
+@keyframes flashLight{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
+
+/* 中心：心 + 进度环 */
 .core{
-  position:relative; z-index:3; text-align:center; padding-bottom:6px;
-  transition:opacity .9s ease, transform .9s cubic-bezier(.3,0,.4,1);
+  position:relative; z-index:8; text-align:center;
+  transform-origin:50% 42%;
 }
-#intro.tapped .core{opacity:0; transform:scale(.68)}
+#intro.tap .core{animation:coreOut .66s cubic-bezier(.42,0,.3,1) forwards}
+@keyframes coreOut{
+  0%{opacity:1; transform:scale(1) translateY(0)}
+  16%{opacity:1; transform:scale(1.05) translateY(0)}
+  100%{opacity:0; transform:scale(.84) translateY(-6px)}
+}
+.core .ripple{
+  position:absolute; left:50%; top:50%; width:124px; height:124px; margin:-62px 0 0 -62px;
+  border-radius:50%; border:1px solid rgba(239,127,157,.42); opacity:0; pointer-events:none;
+}
+#intro.tap .ripple{animation:coreRipple 1s cubic-bezier(.22,.6,.3,1) forwards}
+@keyframes coreRipple{
+  0%{opacity:.75; transform:scale(.86)}
+  100%{opacity:0; transform:scale(2.15)}
+}
 .core .ringwrap{position:relative; width:132px; height:132px; margin:0 auto}
-.core .ring{
-  position:absolute; inset:0; width:132px; height:132px;
-  transform:rotate(-90deg);
-}
-.core .ring circle{fill:none; stroke:rgba(239,127,157,.16); stroke-width:1.4}
-.core .ring .p{stroke:#f2a3ba; stroke-width:2.4; stroke-linecap:round}
+#intro.ready .ringwrap{animation:ringPulse 1.5s cubic-bezier(.35,0,.4,1) infinite}
+@keyframes ringPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.045)}68%{transform:scale(1.015)}}
+.core .ring{position:absolute; inset:0; width:132px; height:132px; transform:rotate(-90deg)}
+.core .ring circle{fill:none; stroke:rgba(239,127,157,.13); stroke-width:1.4}
+.core .ring .p{stroke:#f6b3c6; stroke-width:2; stroke-linecap:round; transition:stroke .5s ease}
+#intro.ready .ring .p{stroke:#ef8dab}
+
+.core .ring2{position:absolute; left:-6px; top:-6px; width:144px; height:144px; opacity:.5; animation:spin 9s linear infinite}
+.core .ring2 circle{fill:none; stroke:rgba(239,127,157,.28); stroke-width:1}
+@keyframes spin{to{transform:rotate(360deg)}}
 .core .heart{
   position:absolute; left:50%; top:50%; width:64px; height:64px;
   transform:translate(-50%,-50%);
-  animation:heartBeat 1.9s ease-in-out infinite;
+  animation:heartBeat 1.86s cubic-bezier(.4,0,.4,1) infinite;
 }
 @keyframes heartBeat{
   0%,100%{transform:translate(-50%,-50%) scale(1)}
-  12%{transform:translate(-50%,-50%) scale(1.1)}
-  22%{transform:translate(-50%,-50%) scale(.97)}
-  34%{transform:translate(-50%,-50%) scale(1.05)}
-  48%{transform:translate(-50%,-50%) scale(1)}
+  11%{transform:translate(-50%,-50%) scale(1.085)}
+  20%{transform:translate(-50%,-50%) scale(.972)}
+  31%{transform:translate(-50%,-50%) scale(1.038)}
+  44%{transform:translate(-50%,-50%) scale(1)}
 }
 .core .heart svg{width:100%; height:100%; display:block}
-.core .w1{margin:16px 0 0; font-size:12px; letter-spacing:3px; color:#c39aa8}
-.core .hint{
-  margin:12px 0 0; font-size:11.5px; letter-spacing:2.2px; color:#d3a2b2;
-  opacity:0; transition:opacity .5s ease;
-}
-#intro.ready .hint{opacity:1; animation:hintBob 1.8s ease-in-out infinite}
-@keyframes hintBob{0%,100%{transform:translateY(0); opacity:.75}50%{transform:translateY(-3px); opacity:1}}
-#intro.ready .heart{animation:heartBeat .9s ease-in-out infinite}
+.core .heart svg path{filter:drop-shadow(0 5px 12px rgba(226,108,146,.25))}
 
-.ecg{
-  position:absolute; left:0; right:0; top:50%; height:70px; margin-top:-35px; z-index:4;
-  opacity:0; transition:opacity .3s ease; pointer-events:none;
+.core .w1{
+  margin:16px 0 0; font-size:12px; letter-spacing:3.4px; color:#bd93a2;
+  transition:opacity .3s ease;
 }
-.ecg svg{width:100%; height:100%; display:block}
-.ecg path{
-  fill:none; stroke:#ef7f9d; stroke-width:2.2; vector-effect:non-scaling-stroke;
-  filter:drop-shadow(0 0 7px rgba(239,127,157,.5));
+.core .hint{
+  margin:11px 0 0; font-size:11px; letter-spacing:2.6px; color:#cf9daf;
+  opacity:0; transform:translateY(4px);
+  transition:opacity .6s cubic-bezier(.3,0,.4,1), transform .6s cubic-bezier(.3,0,.4,1);
+}
+#intro.ready .hint{opacity:1; transform:none; animation:hintBob 2.1s cubic-bezier(.4,0,.4,1) infinite}
+@keyframes hintBob{0%,100%{transform:translateY(0); opacity:.78}50%{transform:translateY(-3px); opacity:1}}
+
+/* 心跳线：两层，一层晕一层线，两端渐隐 */
+.ecg{
+  position:absolute; left:0; right:0; top:50%; height:72px; margin-top:-36px; z-index:6;
+  opacity:0; transition:opacity .2s ease; pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 #intro.line .ecg{opacity:1}
-
+#intro.open .ecg{opacity:0; transition:opacity .42s ease .1s}
+.ecg svg{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible}
+.ecg path{fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke}
+.ecg .halo{stroke:rgba(247,150,178,.26); stroke-width:7}
+.ecg .spark-line{stroke:#ee7898; stroke-width:2.1}
+.ecg .head{
+  position:absolute; left:0; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px;
+  border-radius:50%; opacity:0; transition:opacity .14s ease;
+  background:radial-gradient(circle, rgba(255,255,255,.98) 0%, rgba(255,205,217,.9) 34%, rgba(239,127,157,.28) 58%, transparent 74%);
+}
+#intro.line .head{opacity:1}
+#intro.open .head{opacity:0}
 /* ---------- 留言加载动画 ---------- */
 .cmt.skc{
   height:40px; padding:0; position:relative; overflow:hidden;
@@ -496,23 +588,34 @@ h1{animation-delay:.2s}
 <div id="intro">
   <div class="veil top"></div>
   <div class="veil bot"></div>
+  <div class="glow"></div>
+  <div class="spark" style="left:31%;top:38%;animation-delay:0.0s"></div>
+  <div class="spark" style="left:64%;top:33%;animation-delay:1.1s"></div>
+  <div class="spark" style="left:72%;top:55%;animation-delay:2.2s"></div>
+  <div class="spark" style="left:28%;top:58%;animation-delay:3.1s"></div>
+  <div class="spark" style="left:46%;top:30%;animation-delay:4.2s"></div>
+  <div class="spark" style="left:58%;top:63%;animation-delay:5.0s"></div>
+  <div class="seam"></div>
   <div class="core">
+    <div class="ripple"></div>
     <div class="ringwrap">
       <svg class="ring" viewBox="0 0 132 132">
         <circle cx="66" cy="66" r="62"/>
         <circle class="p" cx="66" cy="66" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
       </svg>
+      <svg class="ring2" viewBox="0 0 132 132"><circle cx="66" cy="66" r="70" stroke-dasharray="3 9"/></svg>
       <div class="heart">
         <svg viewBox="0 0 100 92">
           <defs>
-            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffc2d2"/>
-              <stop offset=".55" stop-color="#ef7f9d"/>
-              <stop offset="1" stop-color="#d97ba8"/>
+            <linearGradient id="hg" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0" stop-color="#ffd4e0"/>
+              <stop offset=".42" stop-color="#f8a0b9"/>
+              <stop offset="1" stop-color="#d873a2"/>
             </linearGradient>
           </defs>
           <path d="M50 86 C16 64 4 44 4 29 C4 15 15 6 27 6 C37 6 45 13 50 23 C55 13 63 6 73 6 C85 6 96 15 96 29 C96 44 84 64 50 86 Z" fill="url(#hg)"/>
-          <ellipse cx="30" cy="26" rx="9" ry="6" fill="#ffffff" opacity=".45" transform="rotate(-24 30 26)"/>
+          <ellipse cx="29" cy="25" rx="10" ry="6.5" fill="#ffffff" opacity=".46" transform="rotate(-26 29 25)"/>
+          <ellipse cx="66" cy="36" rx="16" ry="10" fill="#ffffff" opacity=".07"/>
         </svg>
       </div>
     </div>
@@ -520,12 +623,14 @@ h1{animation-delay:.2s}
     <p class="hint">轻触屏幕，打开</p>
   </div>
   <div class="ecg">
-    <svg viewBox="0 0 300 70" preserveAspectRatio="none">
-      <path d="M0 35 L44 35 L52 35 L58 30 L62 42 L67 14 L73 56 L78 30 L84 35 L120 35 L128 35 L134 27 L138 44 L143 10 L149 58 L154 28 L160 35 L198 35 L206 35 L212 29 L216 41 L221 12 L227 57 L232 30 L238 35 L300 35"/>
+    <svg viewBox="0 0 320 72" preserveAspectRatio="none">
+      <path class="halo" d="M0 36 H74 L80 31 L84 41 L87 10 L92 60 L96 33 L101 36 H154 L160 31 L164 41 L167 10 L172 60 L176 33 L184 36 H320"/>
+      <path class="spark-line" d="M0 36 H74 L80 31 L84 41 L87 10 L92 60 L96 33 L101 36 H154 L160 31 L164 41 L167 10 L172 60 L176 33 L184 36 H320"/>
     </svg>
+    <div class="head"></div>
   </div>
+  <div class="flash"></div>
 </div>
-
 
 <header>
   <div class="badge">OUR LITTLE MOMENTS</div>
@@ -708,6 +813,8 @@ async function ghPut(path, base64, message, sha){
     if (!run) return;
     if (t - last < 33) return;          /* 限到约 30fps */
     last = t;
+    /* 开场期间先不画背景粒子，把每一帧都留给开场动画 */
+    if (!introDone && !bursts.length) return;
 
     ctx.clearRect(0, 0, W, H);
     ptr.x += (ptr.tx - ptr.x) * .05;
@@ -1402,7 +1509,7 @@ async function saveMoment(){
 function revealPage(){
   const cards = Array.prototype.slice.call(document.querySelectorAll('#timeline .card'));
   cards.forEach(c => c.classList.remove('in'));
-  cards.slice(0, 6).forEach((c, i) => setTimeout(() => c.classList.add('in'), 100 * i + 60));
+  cards.slice(0, 6).forEach((c, i) => setTimeout(() => c.classList.add('in'), 92 * i));
   bindScroll();
   setTimeout(() => {
     observe();
@@ -1416,63 +1523,108 @@ function revealPage(){
   let seen = null;
   try{ seen = sessionStorage.getItem('larj_intro_v1'); }catch(e){}
 
-  const prog = el.querySelector('.ring .p');
-  const ecg = el.querySelector('.ecg path');
-  const CIRC = 389.6;
+  const prog  = el.querySelector('.ring .p');
+  const line  = el.querySelector('.ecg .spark-line');
+  const halo  = el.querySelector('.ecg .halo');
+  const head  = el.querySelector('.ecg .head');
+  const CIRC  = 389.6;
   let len = 1;
-  try{ len = ecg.getTotalLength(); }catch(e){}
-  ecg.style.strokeDasharray = len;
-  ecg.style.strokeDashoffset = len;
+  try{ len = line.getTotalLength(); }catch(e){}
+  [line, halo].forEach(function(p){
+    if (!p) return;
+    p.style.strokeDasharray = len;
+    p.style.strokeDashoffset = len;
+  });
+  prog.style.strokeDashoffset = CIRC;
 
-  prog.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.3,.7,.4,1)';
-  prog.style.strokeDashoffset = CIRC * 0.2;
+  let started = false, ready = false, wantTap = false;
+  const t0 = performance.now();
+  let raf = 0;
 
-  let armed = false, started = false, ready = false, wantTap = false;
+  /* 加载中进度环一路缓缓逼近 86%，始终在走 */
+  function ringLoop(now){
+    if (ready) return;
+    const k = 1 - Math.exp(-(now - t0) / 1150);
+    prog.style.strokeDashoffset = CIRC * (1 - 0.86 * k);
+    raf = requestAnimationFrame(ringLoop);
+  }
+  raf = requestAnimationFrame(ringLoop);
+
+  /* 光点直接读笔画的真实进度，永远咬在线的末端 */
+  function runHead(){
+    const W = el.clientWidth || 320;
+    const sx = W / 320;
+    const s = performance.now();
+    function frame(now){
+      let off = 0;
+      try{ off = parseFloat(getComputedStyle(line).strokeDashoffset) || 0; }catch(e){}
+      const p = Math.max(0, Math.min(1, 1 - off / len));
+      let pt = null;
+      try{ pt = line.getPointAtLength(len * p); }catch(err){ return; }
+      head.style.transform = 'translate3d(' + (pt.x * sx).toFixed(1) + 'px,' + (pt.y - 36).toFixed(1) + 'px,0)';
+      if (p >= 0.99 || now - s > 1500){ head.style.opacity = '0'; return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
 
   function START(){
     if (started) return;
     started = true;
+    cancelAnimationFrame(raf);
+    prog.style.transition = 'stroke-dashoffset .5s cubic-bezier(.3,.7,.35,1)';
+    prog.style.strokeDashoffset = 0;
+
     el.classList.remove('ready');
-    el.classList.add('tapped');
-    setTimeout(function(){
+    el.classList.add('tap');            /* 心先轻轻一跳，再松手消失 */
+
+    setTimeout(function(){               /* 心还没落定，线已经从左边过来了 */
       el.classList.add('line');
-      ecg.style.transition = 'stroke-dashoffset .9s cubic-bezier(.35,0,.35,1)';
-      ecg.style.strokeDashoffset = 0;
-      setTimeout(function(){
-        el.classList.add('open');
-        setTimeout(FINISH, 820);
-      }, 900);
-    }, 920);
+      [line, halo].forEach(function(p){
+        if (!p) return;
+        p.style.transition = 'stroke-dashoffset .8s cubic-bezier(.34,.03,.3,1)';
+        p.style.strokeDashoffset = 0;
+      });
+      runHead();
+    }, 160);
+
+    setTimeout(function(){               /* 线刚落地，画面顺着这道光从中间打开 */
+      el.classList.add('open');
+      revealPage();                      /* 和幕布同时推进，露出来的地方已经有内容 */
+      if (typeof heartBurst === 'function'){
+        try{ heartBurst(innerWidth / 2, innerHeight / 2, 6); }catch(e){}
+      }
+    }, 900);
+
+    setTimeout(FINISH, 1800);
   }
 
   function FINISH(){
     introDone = true;
     el.classList.add('gone');
     try{ sessionStorage.setItem('larj_intro_v1', '1'); }catch(e){}
-    revealPage();
+    observe();
   }
 
   function READY(){
     if (ready) return;
     ready = true;
+    cancelAnimationFrame(raf);
+    prog.style.transition = 'stroke-dashoffset .55s cubic-bezier(.25,.8,.3,1)';
     prog.style.strokeDashoffset = 0;
     if (reduce){ FINISH(); return; }
-    if (seen || wantTap){ setTimeout(START, 200); return; }
-    armed = true;
+    if (seen || wantTap){ setTimeout(START, 180); return; }
     el.classList.add('ready');
   }
 
   el.addEventListener('click', function(){
-    if (armed) START();
-    else if (!ready) wantTap = true;   /* 还没加载完就点了，加载好立刻打开 */
+    if (ready) START();
+    else wantTap = true;
   }, { passive: true });
 
   window.introReady = READY;
-
-  /* 兜底：万一有异常，12 秒后自己打开，绝不卡住 */
-  setTimeout(function(){ if (!started){ armed = true; START(); } }, 8000);
+  setTimeout(function(){ if (!started) START(); }, 8000);
 })();
-
 
 warmStart();
 loadData();
