@@ -90,11 +90,11 @@ h1{
   background:#fff; border:1.5px solid rgba(255,183,197,.9); border-radius:50%;
 }
 
-.meta{display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:1.5px; color:#b394a1}
+.meta{display:flex; align-items:center; gap:8px; font-size:11px; line-height:1.5; letter-spacing:1.5px; color:#b394a1}
 .meta time{font-variant-numeric:tabular-nums}
 .meta .dot{width:3px; height:3px; border-radius:50%; background:#e6d2da}
 h2.title{
-  margin:7px 0 8px; font-size:18.5px; font-weight:650; letter-spacing:.4px; color:#4a3d44;
+  margin:6px 0 8px; font-size:18.5px; font-weight:650; line-height:1.42; letter-spacing:.4px; color:#4a3d44;
   font-family:"Noto Serif SC","Songti SC",Georgia,serif;
 }
 .content{margin:0; white-space:pre-wrap; word-break:break-word; color:#6b5c63; font-size:14.5px; line-height:1.85}
@@ -273,9 +273,9 @@ footer .heart{display:inline-block; animation:beat2 2.4s ease-in-out infinite}
 .fab::before{
   content:""; position:absolute; inset:-6px; border-radius:50%; pointer-events:none;
   box-shadow:0 0 0 0 rgba(239,127,157,.42);
-  animation:halo 2.6s ease-out infinite;
+  animation:halo 3.2s ease-out infinite;
 }
-@keyframes halo{0%{box-shadow:0 0 0 0 rgba(239,127,157,.42)}70%{box-shadow:0 0 0 16px rgba(239,127,157,0)}100%{box-shadow:0 0 0 16px rgba(239,127,157,0)}}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(239,127,157,.3)}70%{box-shadow:0 0 0 9px rgba(239,127,157,0)}100%{box-shadow:0 0 0 9px rgba(239,127,157,0)}}
 .fab.spin{animation:fabspin .5s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes fabspin{to{transform:rotate(90deg) scale(1.04)}}
 
@@ -335,11 +335,197 @@ h1{animation-delay:.2s}
   .rule::after,footer .heart,#loading .beat{animation:none}
   #fx{display:none}
 }
+
+/* ================= 开场：心 → 心跳线 → 从中间开幕 ================= */
+#intro{
+  position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center;
+  touch-action:none; overflow:hidden;
+}
+#intro .veil{
+  position:absolute; left:0; width:100%; height:50.5%;
+  background:linear-gradient(180deg,#fffaf7 0%,#fdeff3 55%,#f9edf6 100%);
+  transition:transform .9s cubic-bezier(.72,0,.28,1);
+}
+#intro .veil.top{top:0; background:linear-gradient(180deg,#fffaf7 0%,#fdeff3 60%,#f9edf6 100%)}
+#intro .veil.bot{bottom:0; background:linear-gradient(180deg,#f9edf6 0%,#fdeff3 40%,#fffaf7 100%)}
+#intro.open .veil.top{transform:translateY(-101%)}
+#intro.open .veil.bot{transform:translateY(101%)}
+#intro.gone{display:none}
+
+.core{
+  position:relative; z-index:3; text-align:center; padding-bottom:6px;
+  transition:opacity .9s ease, transform .9s cubic-bezier(.3,0,.4,1);
+}
+#intro.tapped .core{opacity:0; transform:scale(.68)}
+.core .ringwrap{position:relative; width:132px; height:132px; margin:0 auto}
+.core .ring{
+  position:absolute; inset:0; width:132px; height:132px;
+  transform:rotate(-90deg);
+}
+.core .ring circle{fill:none; stroke:rgba(239,127,157,.16); stroke-width:1.4}
+.core .ring .p{stroke:#f2a3ba; stroke-width:2.4; stroke-linecap:round}
+.core .heart{
+  position:absolute; left:50%; top:50%; width:64px; height:64px;
+  transform:translate(-50%,-50%);
+  animation:heartBeat 1.9s ease-in-out infinite;
+}
+@keyframes heartBeat{
+  0%,100%{transform:translate(-50%,-50%) scale(1)}
+  12%{transform:translate(-50%,-50%) scale(1.1)}
+  22%{transform:translate(-50%,-50%) scale(.97)}
+  34%{transform:translate(-50%,-50%) scale(1.05)}
+  48%{transform:translate(-50%,-50%) scale(1)}
+}
+.core .heart svg{width:100%; height:100%; display:block}
+.core .w1{margin:16px 0 0; font-size:12px; letter-spacing:3px; color:#c39aa8}
+.core .hint{
+  margin:12px 0 0; font-size:11.5px; letter-spacing:2.2px; color:#d3a2b2;
+  opacity:0; transition:opacity .5s ease;
+}
+#intro.ready .hint{opacity:1; animation:hintBob 1.8s ease-in-out infinite}
+@keyframes hintBob{0%,100%{transform:translateY(0); opacity:.75}50%{transform:translateY(-3px); opacity:1}}
+#intro.ready .heart{animation:heartBeat .9s ease-in-out infinite}
+
+.ecg{
+  position:absolute; left:0; right:0; top:50%; height:70px; margin-top:-35px; z-index:4;
+  opacity:0; transition:opacity .3s ease; pointer-events:none;
+}
+.ecg svg{width:100%; height:100%; display:block}
+.ecg path{
+  fill:none; stroke:#ef7f9d; stroke-width:2.2; vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 7px rgba(239,127,157,.5));
+}
+#intro.line .ecg{opacity:1}
+
+/* ---------- 留言加载动画 ---------- */
+.cmt.skc{
+  height:40px; padding:0; position:relative; overflow:hidden;
+  border-left-color:rgba(255,183,197,.7);
+}
+.cmt.skc::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(100deg,transparent 26%,rgba(239,127,157,.16) 46%,rgba(239,127,157,.2) 52%,transparent 74%);
+  background-size:220% 100%;
+  animation:shimmer 1.15s linear infinite;
+}
+.cmt.pop{animation:cmtPop .45s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes cmtPop{0%{opacity:0; transform:translateY(6px) scale(.97)}100%{opacity:1; transform:none}}
+.composer button .ring{
+  display:inline-block; width:13px; height:13px; border-radius:50%;
+  border:1.6px solid rgba(255,255,255,.55); border-top-color:#fff;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= 手机端为主 ================= */
+@media (max-width:560px){
+  html{-webkit-text-size-adjust:100%}
+  body{
+    padding:0 0 calc(118px + env(safe-area-inset-bottom));
+    font-size:15.5px;
+    overscroll-behavior-y:contain;
+  }
+  header{
+    padding:calc(46px + env(safe-area-inset-top)) 20px 26px;
+  }
+  .badge{font-size:9.5px; letter-spacing:2.2px; padding:5px 12px; margin-bottom:13px}
+  h1{font-size:clamp(30px,8.4vw,40px); letter-spacing:.1em}
+  .sub{font-size:12px; line-height:1.95; max-width:320px; margin-top:12px}
+  .rule{margin-top:16px}
+
+  #timeline{width:calc(100% - 12px); padding:8px 10px 4px 30px}
+  #timeline::before{left:9px; width:1.5px}
+  .card{padding:16px 15px 13px; border-radius:20px; margin-bottom:20px}
+  .card::before{left:-24px; top:17px; width:19px; height:19px; line-height:19px; font-size:8px}
+  .meta{font-size:10.5px; letter-spacing:1px}
+  h2.title{font-size:18px; margin:5px 0 7px}
+  .content{font-size:15px; line-height:1.85}
+  .shot{margin-top:13px; border-radius:14px}
+  .shot img{border-radius:14px; max-height:68vh}
+  .foot{margin-top:12px; padding-top:11px; gap:10px}
+  .pill{padding:8px 14px; min-height:38px; font-size:13px; border-radius:999px}
+  .comments{margin-top:9px}
+  .cmt{font-size:13.5px; padding:8px 12px}
+
+  .mask{align-items:flex-end; background:rgba(74,53,63,.36)}
+  .sheet{
+    width:100%; max-width:100%; max-height:90vh; max-height:90dvh;
+    border-radius:22px 22px 0 0;
+    padding:20px 18px calc(16px + env(safe-area-inset-bottom));
+    animation:sheetUp .36s cubic-bezier(.2,.8,.28,1);
+    box-shadow:0 -18px 46px -22px rgba(120,60,85,.5);
+  }
+  @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+  .sheet h3{font-size:16.5px; margin-bottom:14px}
+  .sheet input,.sheet textarea{font-size:16px; padding:13px 14px; border-radius:13px}
+  .btn{padding:15px; font-size:15px; border-radius:14px; min-height:50px}
+  .pickbox{padding:11px 13px}
+  .pickbox .thumb{width:48px; height:48px}
+
+  .fab{
+    width:60px; height:60px; line-height:60px; font-size:26px;
+    right:16px; bottom:calc(18px + env(safe-area-inset-bottom));
+  }
+  #toast{bottom:calc(96px + env(safe-area-inset-bottom)); font-size:13px; padding:10px 16px; max-width:78vw}
+  #lightbox img{max-width:100vw; max-height:86vh; border-radius:0}
+  #scene .wrap{width:92vw}
+  #intro .core .ringwrap{width:124px; height:124px}
+  #intro .core .ring{width:124px; height:124px}
+  #intro .core .heart{width:60px; height:60px}
+
+  /* 触屏上不保留悬停位移，避免松手后卡在半高状态 */
+  .card:hover{transform:none; box-shadow:0 12px 28px -20px rgba(198,102,138,.55)}
+  .card.in:hover{transform:none}
+  .shot:hover img{transform:scale(1)}
+  .fab:hover{transform:none}
+  .pill:hover{transform:none}
+}
+
+.cmt.hide{display:none}
+.more{
+  align-self:flex-start; margin-top:2px; padding:5px 10px; cursor:pointer;
+  font-family:inherit; font-size:12px; color:#c08b9d;
+  background:rgba(255,255,255,.8); border:1px dashed rgba(239,127,157,.3); border-radius:10px;
+}
+.more:active{transform:scale(.97)}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <canvas id="fx"></canvas>
+<div id="intro">
+  <div class="veil top"></div>
+  <div class="veil bot"></div>
+  <div class="core">
+    <div class="ringwrap">
+      <svg class="ring" viewBox="0 0 132 132">
+        <circle cx="66" cy="66" r="62"/>
+        <circle class="p" cx="66" cy="66" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
+      </svg>
+      <div class="heart">
+        <svg viewBox="0 0 100 92">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffc2d2"/>
+              <stop offset=".55" stop-color="#ef7f9d"/>
+              <stop offset="1" stop-color="#d97ba8"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 86 C16 64 4 44 4 29 C4 15 15 6 27 6 C37 6 45 13 50 23 C55 13 63 6 73 6 C85 6 96 15 96 29 C96 44 84 64 50 86 Z" fill="url(#hg)"/>
+          <ellipse cx="30" cy="26" rx="9" ry="6" fill="#ffffff" opacity=".45" transform="rotate(-24 30 26)"/>
+        </svg>
+      </div>
+    </div>
+    <p class="w1">正在打开我们的时光</p>
+    <p class="hint">轻触屏幕，打开</p>
+  </div>
+  <div class="ecg">
+    <svg viewBox="0 0 300 70" preserveAspectRatio="none">
+      <path d="M0 35 L44 35 L52 35 L58 30 L62 42 L67 14 L73 56 L78 30 L84 35 L120 35 L128 35 L134 27 L138 44 L143 10 L149 58 L154 28 L160 35 L198 35 L206 35 L212 29 L216 41 L221 12 L227 57 L232 30 L238 35 L300 35"/>
+    </svg>
+  </div>
+</div>
+
 
 <header>
   <div class="badge">OUR LITTLE MOMENTS</div>
@@ -570,7 +756,7 @@ async function ghPut(path, base64, message, sha){
 })();
 
 /* ================= 数据 ================= */
-let LIST = [], CMS = [];
+let LIST = [], CMS = [], introDone = false;
 const DAY = 86400000;
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const fmt = d => d ? d.replace(/-/g, '.') : '';
@@ -648,42 +834,62 @@ function warmStart(){
     LIST = c.moments;
     CMS = Array.isArray(c.comments) ? c.comments : [];
     applyPending(false); applyLocalMarks(false); sortList(); hideLoading();
-    render(true); headline(); observe(); bindScroll();
+    render(true); headline();
+    if (window.introReady) window.introReady();
+    else observe();
   }
 }
 
-/* 优先走 GitHub 接口拿最新内容，避开 Pages 的发布与缓存延迟 */
-async function fetchLatest(){
+/* 静态文件：快，但可能有发布延迟 */
+async function fetchPages(){
   try{
-    const r = await fetch(API + 'moments.json?ref=' + BRANCH, { headers: authHeaders(), cache: 'no-store' });
-    if (r.ok){
-      const j = await r.json();
-      const moments = JSON.parse(b64d(j.content));
-      let comments = [];
-      try{
-        const rc = await fetch(API + 'comments.json?ref=' + BRANCH, { headers: authHeaders(), cache: 'no-store' });
-        if (rc.ok) comments = JSON.parse(b64d((await rc.json()).content));
-      }catch(e){}
-      if (Array.isArray(moments) && moments.length) return { moments, comments };
-    }
-  }catch(e){}
-
-  const [m, c] = await Promise.all([
-    fetch('moments.json?t=' + Date.now(), { cache: 'no-store' }),
-    fetch('comments.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
-  ]);
-  if (!m.ok) return null;
-  const moments = await m.json();
-  if (!Array.isArray(moments) || !moments.length) return null;
-  return { moments, comments: (c && c.ok) ? await c.json() : [] };
+    const [m, c] = await Promise.all([
+      fetch('moments.json?t=' + Date.now(), { cache: 'no-store' }),
+      fetch('comments.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+    ]);
+    if (!m.ok) return null;
+    const moments = await m.json();
+    if (!Array.isArray(moments) || !moments.length) return null;
+    return { moments, comments: (c && c.ok) ? await c.json() : [] };
+  }catch(e){ return null; }
 }
 
-/* 第二段：拉到云端最新数据，若与当前不同就静默替换 */
+/* 接口：准，但略慢，用来校正 */
+async function fetchApi(){
+  try{
+    const r = await fetch(API + 'moments.json?ref=' + BRANCH, { headers: authHeaders(), cache: 'no-store' });
+    if (!r.ok) return null;
+    const moments = JSON.parse(b64d((await r.json()).content));
+    if (!Array.isArray(moments) || !moments.length) return null;
+    let comments = [];
+    try{
+      const rc = await fetch(API + 'comments.json?ref=' + BRANCH, { headers: authHeaders(), cache: 'no-store' });
+      if (rc.ok) comments = JSON.parse(b64d((await rc.json()).content));
+    }catch(e){}
+    return { moments, comments };
+  }catch(e){ return null; }
+}
+
+/* 第二段：先尽快出画面，再用接口校正 */
 async function loadData(){
   const hadCache = LIST.length > 0;
-  const before = sig();
+  let before = sig();
+
   try{
-    const got = await fetchLatest();
+    if (!hadCache){
+      const quick = await fetchPages();
+      if (quick){
+        LIST = quick.moments;
+        CMS = quick.comments || [];
+        applyPending(false); applyLocalMarks(false); sortList();
+        render(false); headline();
+        before = sig();
+        hideLoading();
+        if (!introDone && window.introReady) window.introReady();
+      }
+    }
+
+    const got = await fetchApi() || await fetchPages();
     if (!got) throw new Error('no data');
     LIST = got.moments;
     CMS = got.comments || [];
@@ -692,18 +898,23 @@ async function loadData(){
     sortList();
 
     if (sig() !== before){
-      render(hadCache);
+      render(true);
       observe();
     }
     headline();
     saveCache();
     hideLoading();
-    bindScroll();
+    if (!introDone){
+      if (window.introReady) window.introReady();
+    } else {
+      bindScroll();
+    }
   }catch(e){
     if (!hadCache){
       const ld = document.getElementById('loading');
       if (ld) ld.innerHTML = '回忆暂时打不开，刷新一下试试';
     }
+    if (!introDone && window.introReady) window.introReady();
   }
 }
 
@@ -726,7 +937,7 @@ function render(instant){
       <div class="meta"><time>${fmt(m.date)}</time><span class="dot"></span><span>第 ${LIST.length - i} 段</span></div>
       <h2 class="title">${esc(m.title || '无题')}</h2>
       <p class="content">${esc(m.content)}</p>
-      ${hasImg ? `<figure class="shot${(m.w && m.h) ? ' ar' : ' minh'}"${(m.w && m.h) ? ` style="aspect-ratio:${m.w}/${m.h}"` : ''}>
+      ${hasImg ? `<figure class="shot${(m.w >= 240 && m.h >= 240) ? ' ar' : ' minh'}"${(m.w >= 240 && m.h >= 240) ? ` style="aspect-ratio:${m.w}/${m.h}"` : ''}>
         <div class="wait"><i></i><i></i><i></i></div>
         <img src="${esc(m.img)}" alt="${esc(m.title || '回忆')}" loading="lazy" decoding="async">
       </figure>` : ''}
@@ -735,7 +946,8 @@ function render(instant){
         <button class="pill cbtn rp" data-id="${m.id}">💬 <span class="cnum">${cm.length ? cm.length + ' 条留言' : '留言'}</span></button>
       </div>
       <div class="comments" data-cid="${m.id}">
-        ${cm.map(c => `<div class="cmt">${esc(c.content)}</div>`).join('')}
+        ${cm.map((c, ci) => `<div class="cmt${ci > 2 ? ' hide' : ''}">${esc(c.content)}</div>`).join('')}
+        ${cm.length > 3 ? `<button class="more">展开其余 ${cm.length - 3} 条留言</button>` : ''}
       </div>
     </article>`;
   }).join('');
@@ -752,6 +964,11 @@ function render(instant){
     else { img.onload = ok; img.onerror = bad; }
     img.addEventListener('click', () => { if (img.naturalWidth) showPhoto(img.src); });
   });
+  el.querySelectorAll('.more').forEach(b => b.addEventListener('click', () => {
+    const box = b.closest('.comments');
+    box.querySelectorAll('.cmt.hide').forEach(x => x.classList.remove('hide'));
+    b.remove();
+  }));
   el.querySelectorAll('.like').forEach(b => b.addEventListener('click', e => likeMoment(b, e)));
   el.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () => openComposer(b)));
 }
@@ -801,11 +1018,15 @@ function openComposer(btn){
   const input = comp.querySelector('input');
   const send = comp.querySelector('button');
   input.focus();
+  setTimeout(() => { try{ comp.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(e){} }, 120);
 
   const submit = async () => {
     const text = input.value.trim();
     if (!text) return input.focus();
-    send.disabled = true; send.textContent = '发送中';
+    send.disabled = true; send.innerHTML = '<i class="ring"></i>';
+    const sk = document.createElement('div');
+    sk.className = 'cmt skc';
+    box.insertBefore(sk, comp);
     try{
       const file = await ghGet('comments.json');
       const list = file ? JSON.parse(b64d(file.content)) : [];
@@ -819,8 +1040,9 @@ function openComposer(btn){
       writeLS(CMT_KEY, cc);
       saveCache();
 
+      if (sk && sk.parentNode) sk.remove();
       const div = document.createElement('div');
-      div.className = 'cmt';
+      div.className = 'cmt pop';
       div.textContent = text;
       box.insertBefore(div, comp);
       comp.remove();
@@ -831,6 +1053,7 @@ function openComposer(btn){
       heartBurst && heartBurst(window.innerWidth / 2, window.innerHeight * .6, 8);
     }catch(e){
       send.disabled = false; send.textContent = '发送';
+      if (sk && sk.parentNode) sk.remove();
       toast(e && e.code === 409 ? '刚刚有人也在写，再点一次' : '没发出去，检查网络再试一次');
     }
   };
@@ -848,6 +1071,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape'){ document.ge
 
 let io = null;
 function observe(){
+  if (!introDone) return;
   const cards = document.querySelectorAll('.card');
   if (!('IntersectionObserver' in window)){ cards.forEach(c => c.classList.add('in')); return; }
   io && io.disconnect();
@@ -1172,6 +1396,83 @@ async function saveMoment(){
     btn.textContent = origin;
   }
 }
+
+
+/* ================= 开场动画 ================= */
+function revealPage(){
+  const cards = Array.prototype.slice.call(document.querySelectorAll('#timeline .card'));
+  cards.forEach(c => c.classList.remove('in'));
+  cards.slice(0, 6).forEach((c, i) => setTimeout(() => c.classList.add('in'), 100 * i + 60));
+  bindScroll();
+  setTimeout(() => {
+    observe();
+  }, 760);
+}
+
+(function introModule(){
+  const el = document.getElementById('intro');
+  if (!el){ introDone = true; return; }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = null;
+  try{ seen = sessionStorage.getItem('larj_intro_v1'); }catch(e){}
+
+  const prog = el.querySelector('.ring .p');
+  const ecg = el.querySelector('.ecg path');
+  const CIRC = 389.6;
+  let len = 1;
+  try{ len = ecg.getTotalLength(); }catch(e){}
+  ecg.style.strokeDasharray = len;
+  ecg.style.strokeDashoffset = len;
+
+  prog.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.3,.7,.4,1)';
+  prog.style.strokeDashoffset = CIRC * 0.2;
+
+  let armed = false, started = false, ready = false, wantTap = false;
+
+  function START(){
+    if (started) return;
+    started = true;
+    el.classList.remove('ready');
+    el.classList.add('tapped');
+    setTimeout(function(){
+      el.classList.add('line');
+      ecg.style.transition = 'stroke-dashoffset .9s cubic-bezier(.35,0,.35,1)';
+      ecg.style.strokeDashoffset = 0;
+      setTimeout(function(){
+        el.classList.add('open');
+        setTimeout(FINISH, 820);
+      }, 900);
+    }, 920);
+  }
+
+  function FINISH(){
+    introDone = true;
+    el.classList.add('gone');
+    try{ sessionStorage.setItem('larj_intro_v1', '1'); }catch(e){}
+    revealPage();
+  }
+
+  function READY(){
+    if (ready) return;
+    ready = true;
+    prog.style.strokeDashoffset = 0;
+    if (reduce){ FINISH(); return; }
+    if (seen || wantTap){ setTimeout(START, 200); return; }
+    armed = true;
+    el.classList.add('ready');
+  }
+
+  el.addEventListener('click', function(){
+    if (armed) START();
+    else if (!ready) wantTap = true;   /* 还没加载完就点了，加载好立刻打开 */
+  }, { passive: true });
+
+  window.introReady = READY;
+
+  /* 兜底：万一有异常，12 秒后自己打开，绝不卡住 */
+  setTimeout(function(){ if (!started){ armed = true; START(); } }, 8000);
+})();
+
 
 warmStart();
 loadData();
