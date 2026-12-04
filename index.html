@@ -603,12 +603,42 @@ function applyPending(consume){
     if (consume) localStorage.setItem('larj_pending', JSON.stringify(keep));
   }catch(e){}
 }
+const LIKE_KEY = 'larj_likes_v1', CMT_KEY = 'larj_cmts_v1';
+function readLS(k){ try{ return JSON.parse(localStorage.getItem(k) || '[]'); }catch(e){ return []; } }
+function writeLS(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+/* 云端有延迟时，本机的点赞与留言不能被旧数据抹掉 */
+function applyLocalMarks(consume){
+  try{
+    const now = Date.now();
+
+    const likes = readLS(LIKE_KEY), keepL = [];
+    likes.forEach(x => {
+      if (now - (x.t || 0) > 36e5) return;
+      const m = LIST.find(v => v.id === x.id);
+      if (!m) return;
+      if ((m.likes || 0) < x.val){ m.likes = x.val; keepL.push(x); }
+    });
+    if (consume) writeLS(LIKE_KEY, keepL);
+
+    const cm = readLS(CMT_KEY), keepC = [];
+    cm.forEach(c => {
+      if (now - new Date(c.created_at || 0).getTime() > 36e5) return;
+      const exists = CMS.some(v => String(v.id) === String(c.id) && String(v.moment_id) === String(c.moment_id));
+      if (exists) return;
+      CMS.push(c); keepC.push(c);
+    });
+    if (consume) writeLS(CMT_KEY, keepC);
+  }catch(e){}
+}
+
 function hideLoading(){
   const ld = document.getElementById('loading');
   if (ld){ ld.classList.add('out'); setTimeout(() => ld.remove(), 420); }
 }
 function sig(){
-  return LIST.length + '|' + CMS.length + '|' + LIST.map(m => m.id + ':' + (m.likes || 0)).join(',');
+  return LIST.length + '|' + LIST.map(m => m.id + ':' + (m.likes || 0)).join(',') + '|'
+       + CMS.map(c => c.moment_id + '#' + c.id).join(',');
 }
 
 /* 第一段：本机有缓存就立刻画出来，不等网络 */
@@ -617,7 +647,7 @@ function warmStart(){
   if (c && Array.isArray(c.moments) && c.moments.length){
     LIST = c.moments;
     CMS = Array.isArray(c.comments) ? c.comments : [];
-    applyPending(false); sortList(); hideLoading();
+    applyPending(false); applyLocalMarks(false); sortList(); hideLoading();
     render(true); headline(); observe(); bindScroll();
   }
 }
@@ -658,6 +688,7 @@ async function loadData(){
     LIST = got.moments;
     CMS = got.comments || [];
     applyPending(true);
+    applyLocalMarks(true);
     sortList();
 
     if (sig() !== before){
@@ -743,6 +774,9 @@ async function likeMoment(btn, ev){
     const t = list.find(x => x.id === id);
     if (t) t.likes = (t.likes || 0) + 1;
     await ghPut('moments.json', b64e(JSON.stringify(list, null, 2)), '点亮回忆 #' + id, file.sha);
+    const lk = readLS(LIKE_KEY).filter(x => x.id !== id);
+    lk.push({ id: id, val: item.likes, t: Date.now() });
+    writeLS(LIKE_KEY, lk);
     saveCache();
   }catch(err){
     item.likes = old;
@@ -780,6 +814,9 @@ function openComposer(btn){
       list.push(entry);
       await ghPut('comments.json', b64e(JSON.stringify(list, null, 2)), '留言 #' + nid, file ? file.sha : null);
       CMS.push(entry);
+      const cc = readLS(CMT_KEY).filter(x => !(String(x.id) === String(entry.id) && String(x.moment_id) === String(entry.moment_id)));
+      cc.push(entry);
+      writeLS(CMT_KEY, cc);
       saveCache();
 
       const div = document.createElement('div');
